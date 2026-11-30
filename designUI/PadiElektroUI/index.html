@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padi Elektro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h3>Padi Elektro</h3>
+    <nav>
+        <a onclick="halaman('beranda')">Beranda</a>
+        <a onclick="halaman('katalog')">Katalog</a>
+        <a onclick="halaman('kontak')">Kontak</a>
+        <a onclick="halaman('admin')">Admin</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="beranda" class="halaman">
+    <div class="hero">
+        <div>
+            <h1>Padi Elektro</h1>
+            <p>Solusi Sparepart Elektronik untuk Kebutuhan Anda</p>
+            <button onclick="halaman('katalog')">Lihat Katalog</button>
+        </div>
+        <div class="gambar">Gambar Elektronik</div>
+    </div>
+
+    <h2>Kategori Produk</h2>
+    <div class="kategori">
+        <div>Komponen Elektronika</div>
+        <div>Power Supply</div>
+        <div>Saklar & Konektor</div>
+        <div>Kabel & Aksesori</div>
+        <div>PCB & Modul</div>
+        <div>Peralatan Servis</div>
+    </div>
+
+    <h2>Produk Unggulan</h2>
+    <div class="produk">
+        <div class="card">
+            <div class="gambar">Gambar</div>
+            <h4>Resistor 1K Ohm</h4>
+            <p>Rp500</p>
+            <button onclick="detail()">Lihat Detail</button>
+        </div>
+        <div class="card">
+            <div class="gambar">Gambar</div>
+            <h4>Resistor 10K Ohm</h4>
+            <p>Rp500</p>
+            <button onclick="detail()">Lihat Detail</button>
+        </div>
+        <div class="card">
+            <div class="gambar">Gambar</div>
+            <h4>Resistor 220 Ohm</h4>
+            <p>Rp500</p>
+            <button onclick="detail()">Lihat Detail</button>
+        </div>
+        <div class="card">
+            <div class="gambar">Gambar</div>
+            <h4>Resistor 470 Ohm</h4>
+            <p>Rp500</p>
+            <button onclick="detail()">Lihat Detail</button>
+        </div>
+    </div>
+</section>
+
+<section id="katalog" class="halaman">
+    <h1>Katalog Produk</h1>
+    <p>Temukan sparepart elektronik yang Anda butuhkan.</p>
+
+    <input type="text" id="cari" placeholder="Cari produk..." oninput="cariProduk()">
+
+    <div class="layout">
+        <aside>
+            <h3>Filter Produk</h3>
+            <p>Kategori</p>
+            <label><input type="checkbox"> Komponen Elektronika</label>
+            <label><input type="checkbox"> Power Supply</label>
+            <label><input type="checkbox"> Kabel</label>
+            <label><input type="checkbox"> PCB & Modul</label>
+            <p>Harga</p>
+            <input type="number" placeholder="Harga minimum">
+            <input type="number" placeholder="Harga maksimum">
+            <button onclick="cariProduk()">Terapkan</button>
+        </aside>
+
+        <div class="produk" id="daftar-produk">
+            <div class="card">
+                <div class="gambar">Gambar</div>
+                <h4>Resistor 1K Ohm</h4>
+                <p>Rp500</p>
+                <button onclick="detail()">Lihat Detail</button>
+            </div>
+            <div class="card">
+                <div class="gambar">Gambar</div>
+                <h4>Resistor 10K Ohm</h4>
+                <p>Rp500</p>
+                <button onclick="detail()">Lihat Detail</button>
+            </div>
+            <div class="card">
+                <div class="gambar">Gambar</div>
+                <h4>Resistor 220 Ohm</h4>
+                <p>Rp500</p>
+                <button onclick="detail()">Lihat Detail</button>
+            </div>
+            <div class="card">
+                <div class="gambar">Gambar</div>
+                <h4>Resistor 470 Ohm</h4>
+                <p>Rp500</p>
+                <button onclick="detail()">Lihat Detail</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="detail" class="halaman">
+    <p>Beranda / Katalog / Detail Produk</p>
+    <div class="detail">
+        <div class="gambar">Gambar Produk</div>
+        <div>
+            <h2>Resistor 1K Ohm</h2>
+            <h3>Rp500</h3>
+            <p>Stok: 150</p>
+            <p>Resistor merupakan komponen elektronik yang berfungsi membatasi arus listrik.</p>
+            <h3>Spesifikasi</h3>
+            <p>Toleransi: ±5%</p>
+            <p>Daya: ¼ Watt</p>
+            <p>Tipe: Axial Through Hole</p>
+            <button onclick="alert('Hubungi penjual melalui WhatsApp')">Hubungi via WhatsApp</button>
+        </div>
+    </div>
+</section>
+
+<section id="kontak" class="halaman">
+    <h1>Kontak Kami</h1>
+    <p>Hubungi kami untuk pertanyaan dan pemesanan produk.</p>
+
+    <div class="detail">
+        <div>
+            <h3>Informasi Kontak</h3>
+            <p>Telepon: +62 851-2167-6087</p>
+            <p>Alamat: Sidoarjo, Jawa Timur</p>
+            <div class="gambar">Peta Lokasi</div>
+        </div>
+
+        <form onsubmit="kirim(event)">
+            <h3>Kirim Pesan</h3>
+            <input type="text" placeholder="Nama" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Pesan Anda" required></textarea>
+            <button type="submit">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+<section id="admin" class="halaman">
+    <h1>Dashboard Admin</h1>
+    <h3>Manajemen Produk</h3>
+
+    <button onclick="tambah()">+ Tambah Produk</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Gambar</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tabel">
+            <tr>
+                <td>Gambar</td>
+                <td>Resistor 1K Ohm</td>
+                <td>Elektronika</td>
+                <td>Rp500</td>
+                <td>150</td>
+                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
+            </tr>
+            <tr>
+                <td>Gambar</td>
+                <td>Resistor 10K Ohm</td>
+                <td>Elektronika</td>
+                <td>Rp500</td>
+                <td>120</td>
+                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+</main>
+
+<footer>
+    <h3>Padi Elektro</h3>
+    <p>Solusi Sparepart Elektronik untuk Kebutuhan Anda.</p>
+    <p>Navigasi | Katalog | Kontak</p>
+    <p>© 2026 Padi Elektro</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
