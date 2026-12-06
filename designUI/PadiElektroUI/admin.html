@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padi Elektro</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section id="admin" class="halaman">
+    <h1>Dashboard Admin</h1>
+    <h3>Manajemen Produk</h3>
+
+    <button onclick="tambah()">+ Tambah Produk</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Gambar</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tabel">
+            <tr>
+                <td>Gambar</td>
+                <td>Resistor 1K Ohm</td>
+                <td>Elektronika</td>
+                <td>Rp500</td>
+                <td>150</td>
+                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
+            </tr>
+            <tr>
+                <td>Gambar</td>
+                <td>Resistor 10K Ohm</td>
+                <td>Elektronika</td>
+                <td>Rp500</td>
+                <td>120</td>
+                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

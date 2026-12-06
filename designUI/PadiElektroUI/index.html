@@ -10,64 +10,91 @@
 <body>
 
 <header>
-    <h3>Padi Elektro</h3>
+    <div class="logo">
+        <img src="assets/image/logo.png" alt="Padi Elektro">
+    </div>
+
     <nav>
         <a onclick="halaman('beranda')">Beranda</a>
         <a onclick="halaman('katalog')">Katalog</a>
         <a onclick="halaman('kontak')">Kontak</a>
-        <a onclick="halaman('admin')">Admin</a>
     </nav>
+
+    <div class="pencarian">
+        <img src="assets/icon/searchWhite.png" alt="Cari Produk">
+    </div>
 </header>
 
 <main>
 
 <section id="beranda" class="halaman">
     <div class="hero">
-        <div>
-            <h1>Padi Elektro</h1>
-            <p>Solusi Sparepart Elektronik untuk Kebutuhan Anda</p>
-            <button onclick="halaman('katalog')">Lihat Katalog</button>
+        <div class="hero-content">
+                <h1>Padi Elektro</h1>
+                <p>Solusi Sparepart Elektronik untuk Kebutuhan Anda</p>
+                <button onclick="halaman('katalog')">
+                    Lihat Katalog
+                    <img src="assets/icon/tandapanahkanan.png" alt ="">
+                </button>
         </div>
-        <div class="gambar">Gambar Elektronik</div>
     </div>
 
+<section class="kategori-section">
     <h2>Kategori Produk</h2>
+    
     <div class="kategori">
-        <div>Komponen Elektronika</div>
-        <div>Power Supply</div>
-        <div>Saklar & Konektor</div>
-        <div>Kabel & Aksesori</div>
-        <div>PCB & Modul</div>
-        <div>Peralatan Servis</div>
-    </div>
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Komponen Elektronika')">
+            <img src="assets/image/komponen.JPG" alt="Komponen Elektronika">
+            <p>Komponen Elektronika</p>
+        </div>
 
-    <h2>Produk Unggulan</h2>
-    <div class="produk">
-        <div class="card">
-            <div class="gambar">Gambar</div>
-            <h4>Resistor 1K Ohm</h4>
-            <p>Rp500</p>
-            <button onclick="detail()">Lihat Detail</button>
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Power Supply')">
+            <img src="assets/image/powersupply.jfif" alt="Power Supply">
+            <p>Power Supply</p>
         </div>
-        <div class="card">
-            <div class="gambar">Gambar</div>
-            <h4>Resistor 10K Ohm</h4>
-            <p>Rp500</p>
-            <button onclick="detail()">Lihat Detail</button>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Saklar & Konektor')">
+            <img src="assets/image/saklar.jfif" alt="Saklar & Konektor">
+            <p>Saklar & Konektor</p>
         </div>
-        <div class="card">
-            <div class="gambar">Gambar</div>
-            <h4>Resistor 220 Ohm</h4>
-            <p>Rp500</p>
-            <button onclick="detail()">Lihat Detail</button>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Kabel & Aksesori')">
+            <img src="assets/image/kabel.jfif" alt="Kabel & Aksesori">
+            <p>Kabel & Aksesori</p>
         </div>
-        <div class="card">
-            <div class="gambar">Gambar</div>
-            <h4>Resistor 470 Ohm</h4>
-            <p>Rp500</p>
-            <button onclick="detail()">Lihat Detail</button>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'PCB & Modul')">
+            <img src="assets/image/pcbmodul.jfif" alt="PCB & Modul">
+            <p>PCB & Modul</p>
         </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Peralatan Servis')">
+            <img src="assets/image/alatservis.jfif" alt="Peralatan Servis">
+            <p>Peralatan Servis</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Lainnya')">
+            <img src="assets/icon/lainnya.png" alt="Lainnya">
+            <p>Lainnya</p>
+        </div>
+
     </div>
+</section>
+
+    <section class="unggulan-section">
+        <h2>Produk Unggulan</h2>
+        <div class="produk" id="produk-unggulan">
+            <!-- Produk akan diisi melalui JavaScript -->
+        </div>
+    </section>
+
 </section>
 
 <section id="katalog" class="halaman">
@@ -77,17 +104,85 @@
     <input type="text" id="cari" placeholder="Cari produk..." oninput="cariProduk()">
 
     <div class="layout">
-        <aside>
+        <aside class="filter">
+            <form>
             <h3>Filter Produk</h3>
-            <p>Kategori</p>
-            <label><input type="checkbox"> Komponen Elektronika</label>
-            <label><input type="checkbox"> Power Supply</label>
-            <label><input type="checkbox"> Kabel</label>
-            <label><input type="checkbox"> PCB & Modul</label>
-            <p>Harga</p>
-            <input type="number" placeholder="Harga minimum">
-            <input type="number" placeholder="Harga maksimum">
-            <button onclick="cariProduk()">Terapkan</button>
+
+            <div class="filter-kategori">
+                <h4>Kategori</h4>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Semua" checked>
+                    Semua Kategori
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Komponen Elektronika">
+                    Komponen Elektronika
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Power Supply">
+                    Power Supply
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Saklar & Konektor">
+                    Saklar & Konektor
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Kabel & Aksesori">
+                    Kabel & Aksesori
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="PCB & Modul">
+                    PCB & Modul
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Peralatan Servis">
+                    Peralatan Servis
+                </label>
+
+                <label>
+                    <input type="checkbox" name="kategori" value="Lainnya">
+                    Lainnya
+                </label>
+            </div>
+
+            <div class="filter-harga">
+                <h4>Harga</h4>
+                <input type="number" placeholder="Rp Min">
+                <span>—</span>
+                <input type="number" placeholder="Rp Max">
+            </div>
+
+            <div class="filter-stok">
+                <h4>Stok</h4>
+                <label>
+                    <input type="checkbox" name="stok" value="tersedia">
+                    Tersedia saja
+                </label>
+            </div>
+
+            <div class="filter-urut">
+                <h4>Urutkan Berdasarkan</h4>
+                <select name="urutan">
+                    <option value="relevan">Paling Relevan</option>
+                    <option value="termurah">Harga Terendah</option>
+                    <option value="termahal">Harga Tertinggi</option>
+                    <option value="nama">Nama Produk</option>
+                </select>
+            </div>
+
+            <div class="filter-tombol">
+                <button type="button" onclick="cariProduk()">Terapkan</button>
+                <button type="reset">Reset</button>
+            </div>
+
+            </form>
         </aside>
 
         <div class="produk" id="daftar-produk">
@@ -158,45 +253,6 @@
         </form>
     </div>
 </section>
-
-<section id="admin" class="halaman">
-    <h1>Dashboard Admin</h1>
-    <h3>Manajemen Produk</h3>
-
-    <button onclick="tambah()">+ Tambah Produk</button>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Gambar</th>
-                <th>Nama Produk</th>
-                <th>Kategori</th>
-                <th>Harga</th>
-                <th>Stok</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody id="tabel">
-            <tr>
-                <td>Gambar</td>
-                <td>Resistor 1K Ohm</td>
-                <td>Elektronika</td>
-                <td>Rp500</td>
-                <td>150</td>
-                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
-            </tr>
-            <tr>
-                <td>Gambar</td>
-                <td>Resistor 10K Ohm</td>
-                <td>Elektronika</td>
-                <td>Rp500</td>
-                <td>120</td>
-                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
-            </tr>
-        </tbody>
-    </table>
-</section>
-
 </main>
 
 <footer>
@@ -206,6 +262,7 @@
     <p>© 2026 Padi Elektro</p>
 </footer>
 
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
