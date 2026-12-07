@@ -272,6 +272,14 @@ main {
 
 /* PRODUK */
 
+.kosong {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+}
+
 .produk {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -328,45 +336,266 @@ main {
     padding: 35px 0;
 }
 
+.katalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+}
+
 #katalog h1 {
-    color: #102d54;
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    color: #171717;
+    line-height: 1.15;
 }
 
-.layout {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 25px;
-    margin-top: 25px;
+.katalog-header p {
+    margin: 4px 0 0;
+    font-size: 15px;
 }
 
-aside {
-    height: fit-content;
-    padding: 20px;
-    background: #f3f5f8;
-    border: 1px solid #d5dbe3;
-}
-
-aside label {
-    display: block;
-    margin: 12px 0;
-}
-
-aside input[type="number"] {
+.cari-wrap {
+    position: relative;
     width: 100%;
+    max-width: 380px;
 }
 
-input,
-textarea,
-select {
-    font-family: inherit;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
+.cari-wrap img {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    pointer-events: none;
 }
 
 #cari {
     width: 100%;
-    max-width: 450px;
+    max-width: none;
+    padding: 11px 12px 11px 42px;
+    font-size: 14px;
+    border: 1px solid #eef0f4;
+    border-radius: 2px;
+    box-shadow: 0 6px 22px rgba(16, 45, 84, 0.12);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+/* ---- Filter ---- */
+
+aside.filter {
+    padding: 0;
+    background: #fff;
+    border: 1px solid #d5dbe3;
+}
+
+.filter-judul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 9px 14px;
+    background: #102d54;
+    color: #fff;
+    font-size: 15px;
+}
+
+.filter-judul svg,
+.filter-judul img {
+    width: 18px;
+    height: 18px;
+}
+
+.filter form {
+    padding: 4px 14px 16px;
+    border: 0;
+    border-radius: 0;
+}
+
+.filter h4 {
+    margin: 12px 0 8px;
+    font-size: 14px;
+}
+
+.filter label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.kategori-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 10px 8px;
+    margin-top: 10px;
+}
+
+.filter input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    background: #fff center / 13px no-repeat;
+    border: 1.5px solid #3a3a3a;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter input[type="checkbox"]:checked {
+    background-color: #102d54;
+    border-color: #102d54;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5 9-10'/></svg>");
+}
+
+.filter-harga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-harga h4 {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.filter-harga input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.filter-harga span {
+    width: 18px;
+    height: 2px;
+    background: #102d54;
+    font-size: 0;
+}
+
+.filter-urut select {
+    width: 100%;
+    padding: 8px;
+    font-size: 12px;
+    background: #fff;
+}
+
+.filter-tombol {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.filter-tombol button {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1.5px solid #102d54;
+    border-radius: 4px;
+}
+
+.filter-tombol button[type="reset"] {
+    background: #fff;
+    color: #102d54;
+}
+
+.filter-tombol button[type="reset"]:hover {
+    background: #eef2f8;
+}
+
+/* ---- Kartu produk katalog ---- */
+
+#daftar-produk {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 26px;
+    margin-top: 0;
+}
+
+#daftar-produk .card {
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #102d54;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+#daftar-produk .card img {
+    width: 100%;
+    height: 105px;
+    object-fit: contain;
+    border: 1px solid #cbd3df;
+    border-radius: 3px;
+}
+
+#daftar-produk .card h3 {
+    margin: 10px 4px 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#daftar-produk .card p:nth-of-type(1) {
+    margin: 8px 4px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#daftar-produk .card p:nth-of-type(2) {
+    margin: 2px 4px 8px;
+    font-size: 12px;
+    color: #777;
+}
+
+#daftar-produk .card button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+#daftar-produk .card button::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: url("assets/icon/tandapanahkanan.png") center / contain no-repeat;
+}
+
+/* Menu navbar yang aktif */
+nav a.aktif {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 1100px) {
+    #daftar-produk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* DETAIL PRODUK */
@@ -429,12 +658,131 @@ select {
     width: 92%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 35px 0;
+    padding: 35px 0 60px;
 }
 
-#kontak form {
-    max-width: 600px;
+.kontak-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
 }
+
+#kontak h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #171717;
+}
+
+.kontak-deskripsi {
+    margin: 4px 0 18px;
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#kontak .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 12px 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#kontak .contact-item img {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#kontak .contact-item p {
+    margin: 0;
+    max-width: 300px;
+}
+
+.peta {
+    width: 100%;
+    max-width: 380px;
+    margin-top: 28px;
+    border: 1px solid #9ba8b5;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.peta iframe {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border: 0;
+}
+
+/* Form */
+
+#kontak .kontak-form {
+    margin-top: 60px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e3e8ef;
+    border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(16, 45, 84, 0.12);
+}
+
+.kontak-form h3 {
+    margin: 0 0 16px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+#kontak .kontak-form input,
+#kontak .kontak-form textarea {
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border: 1px solid #dfe4ec;
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(16, 45, 84, 0.08);
+}
+
+#kontak .kontak-form input {
+    height: 62px;
+    padding-bottom: 28px;
+}
+
+#kontak .kontak-form textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+#kontak .kontak-form input::placeholder,
+#kontak .kontak-form textarea::placeholder {
+    color: #aaa;
+}
+
+#kontak .kontak-form input:focus,
+#kontak .kontak-form textarea:focus {
+    outline: 2px solid #102d54;
+    outline-offset: 0;
+}
+
+#kontak .kontak-form button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 3px;
+    box-shadow: 0 4px 10px rgba(16, 45, 84, 0.25);
+}
+
+/* Aturan form global (dipakai juga oleh form filter katalog, jangan dihapus) */
 
 form {
     padding: 22px;
@@ -456,11 +804,6 @@ form textarea {
 
 .contact-item {
     margin: 12px 0;
-}
-
-.peta {
-    width: 100%;
-    margin-top: 20px;
 }
 
 /* FOOTER */
@@ -677,7 +1020,8 @@ footer .contact-icon {
     }
 
     .produk,
-    #produk-unggulan {
+    #produk-unggulan,
+    #daftar-produk {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         margin: 0;
@@ -698,9 +1042,43 @@ footer .contact-icon {
         width: 92%;
     }
 
+    /* Katalog */
+    #katalog h1 {
+        font-size: 28px;
+    }
+
+    .katalog-header p {
+        font-size: 13px;
+    }
+
+    .layout {
+        gap: 20px;
+    }
+
+    #daftar-produk {
+        gap: 10px;
+    }
+
+    #daftar-produk .card img {
+        height: 85px;
+    }
+
+    #daftar-produk .card h3 {
+        font-size: 13px;
+    }
+
+    #daftar-produk .card p:nth-of-type(1) {
+        font-size: 15px;
+    }
+
+    #daftar-produk .card button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
     .footer-content {
-    grid-template-columns: 1fr;
-    gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .footer-content h3 {
@@ -738,5 +1116,76 @@ footer .contact-icon {
 
     .card p {
         font-size: 12px;
+    }
+
+    /* Katalog */
+    #katalog h1 {
+        font-size: 24px;
+    }
+
+    .katalog-header p {
+        font-size: 12px;
+    }
+
+    #cari {
+        font-size: 13px;
+        padding: 10px 10px 10px 38px;
+    }
+
+    .cari-wrap img {
+        left: 10px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .filter form {
+        padding: 4px 10px 14px;
+    }
+
+    .filter label {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .kategori-grid {
+        gap: 8px 6px;
+    }
+
+    #daftar-produk {
+        gap: 8px;
+    }
+
+    #daftar-produk .card {
+        padding: 6px;
+    }
+
+    #daftar-produk .card img {
+        height: 75px;
+    }
+
+    #daftar-produk .card h3 {
+        font-size: 12px;
+        margin: 8px 2px 0;
+    }
+
+    #daftar-produk .card p:nth-of-type(1) {
+        font-size: 13px;
+        margin: 6px 2px 0;
+    }
+
+    #daftar-produk .card p:nth-of-type(2) {
+        font-size: 10px;
+        margin: 2px 2px 6px;
+    }
+
+    #daftar-produk .card button {
+        font-size: 11px;
+        padding: 7px 4px;
+        gap: 5px;
+    }
+
+    #daftar-produk .card button::after {
+        width: 12px;
+        height: 12px;
     }
 }

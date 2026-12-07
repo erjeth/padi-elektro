@@ -108,60 +108,72 @@
 </section>
 
 <section id="katalog" class="halaman">
-    <h1>Katalog Produk</h1>
-    <p>Temukan sparepart elektronik yang Anda butuhkan.</p>
+    <div class="katalog-header">
+        <div>
+            <h1>Katalog Produk</h1>
+            <p>Temukan sparepart elektronik yang Anda butuhkan.</p>
+        </div>
 
-    <input type="text" id="cari" placeholder="Cari produk..."
-           aria-label="Cari produk" oninput="cariProduk()">
+        <div class="cari-wrap">
+            <img src="assets/icon/searchBlack.png" alt="">
+            <input type="text" id="cari" placeholder="Cari produk..."
+                aria-label="Cari produk" oninput="cariProduk()">
+        </div>
+    </div>
 
     <div class="layout">
         <aside class="filter">
-            <form>
-            <h3>Filter Produk</h3>
+            <h3 class="filter-judul">
+                <img src="assets/icon/filter.png" alt="">
+                Filter Produk
+            </h3>
 
+            <form onreset="setTimeout(cariProduk, 0)">
             <div class="filter-kategori">
                 <h4>Kategori</h4>
 
                 <label>
                     <input type="checkbox" id="kategori-semua"
-                           name="kategori" value="Semua" checked>
+                        name="kategori" value="Semua" checked>
                     Semua Kategori
                 </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-1" name="kategori" value="Komponen Elektronika">
-                    Komponen Elektronika
-                </label>
+                <div class="kategori-grid">
+                    <label>
+                        <input type="checkbox" id="kategori-1" name="kategori" value="Komponen Elektronika">
+                        Komponen Elektronika
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-2" name="kategori" value="Power Supply">
-                    Power Supply
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-2" name="kategori" value="Power Supply">
+                        Power Supply
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-3" name="kategori" value="Saklar & Konektor">
-                    Saklar & Konektor
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-3" name="kategori" value="Saklar & Konektor">
+                        Saklar &amp; Konektor
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-4" name="kategori" value="Kabel & Aksesori">
-                    Kabel & Aksesori
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-7" name="kategori" value="Lainnya">
+                        Lainnya
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-5" name="kategori" value="PCB & Modul">
-                    PCB & Modul
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-4" name="kategori" value="Kabel & Aksesori">
+                        Kabel &amp; Aksesori
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-6" name="kategori" value="Peralatan Servis">
-                    Peralatan Servis
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-5" name="kategori" value="PCB & Modul">
+                        PCB &amp; Modul
+                    </label>
 
-                <label>
-                    <input type="checkbox" id="kategori-7" name="kategori" value="Lainnya">
-                    Lainnya
-                </label>
+                    <label>
+                        <input type="checkbox" id="kategori-6" name="kategori" value="Peralatan Servis">
+                        Peralatan Servis
+                    </label>
+                </div>
             </div>
 
             <div class="filter-harga">
@@ -256,14 +268,12 @@
     </div>
 </section>
 
-
 <section id="kontak" class="halaman">
-    <h1>Kontak Kami</h1>
-    <p>Hubungi kami untuk pemesanan, informasi lebih lanjut atau pertanyaan mengenai produk.</p>
+    <div class="kontak-layout">
 
-    <div class="detail">
-        <div>
-            <h3>Informasi Kontak</h3>
+        <div class="kontak-info">
+            <h1>Kontak Kami</h1>
+            <p class="kontak-deskripsi">Hubungi kami untuk pemesanan, informasi lebih lanjut atau pertanyaan mengenai produk.</p>
 
             <div class="contact-item">
                 <img src="assets/icon/iconWAyellow.png" alt="">
@@ -272,17 +282,13 @@
 
             <div class="contact-item">
                 <img src="assets/icon/lokasi.png" alt="">
-                <p>Jl. Raya Sruni No. 155, Kec. Gedangan,
-                Kabupaten Sidoarjo, Jawa Timur</p>
+                <p>Jl. Raya Sruni No. 155, Kec. Gedangan, Kabupaten Sidoarjo, Jawa Timur</p>
             </div>
 
             <div class="peta">
                 <iframe
                     title="Lokasi Toko Padi Elektro"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.580791592523!2d112.72699700000003!3d-7.400778200000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7e5003100700f%3A0xd5268503bfa3e1e7!2sPADI%20Elektro!5e0!3m2!1sid!2sid!4v1796605805434!5m2!1sid!2sid"
-                    width="100%"
-                    height="300" 
-                    style="border:0;" 
                     allowfullscreen="" 
                     loading="lazy" 
                     referrerpolicy="strict-origin-when-cross-origin">
@@ -290,22 +296,19 @@
             </div>
         </div>
 
-        <form onsubmit="kirim(event)">
+        <form class="kontak-form" onsubmit="kirim(event)">
             <h3>Kirim Pesan</h3>
-            <input type="text" id="nama" name="nama"
-                   placeholder="Nama" aria-label="Nama" required>
-            <textarea id="pesan" name="pesan"
-                      placeholder="Pesan Anda..." aria-label="Pesan Anda"
-                      required></textarea>
+            <input type="text" id="nama" name="nama" placeholder="Nama" aria-label="Nama" required>
+            <textarea id="pesan" name="pesan" placeholder="Pesan Anda..." aria-label="Pesan Anda" required></textarea>
             <button type="submit">Kirim Pesan</button>
         </form>
+
     </div>
 </section>
 </main>
 
 <footer>
-        <img src="assets/image/circuit.png" alt="" class="circuit-decoration" aria-hidden="true">
-    </div>
+    <img src="assets/image/circuit.png" alt="" class="circuit-decoration" aria-hidden="true">
     <div class="footer-content">
       <section class="footer-about">
         <div class="footer-brand">
