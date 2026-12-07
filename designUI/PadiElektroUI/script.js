@@ -26,6 +26,28 @@ function kirim(event) {
     alert("Pesan berhasil dikirim!");
 }
 
+function tampilkanSpesifikasi(produk) {
+    const wadah = document.getElementById("daftar-spesifikasi");
+
+    wadah.replaceChildren();
+
+    produk.spesifikasi.forEach(item => {
+        const baris = document.createElement("div");
+        baris.classList.add("spesifikasi-item");
+
+        const nama = document.createElement("span");
+        nama.textContent = item.nama;
+
+        const nilai = document.createElement("span");
+        nilai.textContent = ": " + item.nilai;
+
+        baris.appendChild(nama);
+        baris.appendChild(nilai);
+
+        wadah.appendChild(baris);
+    });
+}
+
 function tambah() {
     let nama = prompt("Nama produk:");
     if (!nama) return;

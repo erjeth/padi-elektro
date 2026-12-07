@@ -51,3 +51,30 @@ function ambilProduk() {
 
     return JSON.parse(data);
 }
+
+
+const produk = [
+    {
+        id: 1,
+        nama: "Resistor 1K Ohm",
+        kategori: "Komponen Elektronika",
+        harga: 500,
+        stok: 150,
+        deskripsi: "Resistor 1K Ohm merupakan komponen elektronika pasif yang berfungsi untuk membatasi arus listrik dan mengatur tegangan dalam suatu rangkaian elektronik.",
+
+        gambar: [
+            "assets/image/resistor1k.JPG",
+            "assets/image/resistor1k-2.JPG",
+            "assets/image/resistor1k-3.JPG",
+            "assets/image/resistor1k-4.JPG"
+        ],
+
+        spesifikasi: [
+            { nama: "Resistansi", nilai: "1K Ohm" },
+            { nama: "Toleransi", nilai: "±5%" },
+            { nama: "Daya", nilai: "¼ Watt" },
+            { nama: "Tipe", nilai: "Axial Through Hole" },
+            { nama: "Jumlah Kaki", nilai: "2" }
+        ]
+    }
+];
