@@ -1,0 +1,5 @@
+includes/config.php
+uploads/produk/*
+!uploads/produk/.gitkeep
+!uploads/produk/.htaccess
+*.log

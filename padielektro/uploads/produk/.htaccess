@@ -1,0 +1,15 @@
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    Require all denied
+    <FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+    <FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
+        Allow from all
+    </FilesMatch>
+</IfModule>
