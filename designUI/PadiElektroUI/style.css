@@ -1,3 +1,13 @@
+/* DASAR */
+
+:root {
+    --biru: #102d54;
+    --biru-hover: #1b477d;
+    --garis: #d5dbe3;
+    --abu: #777;
+    --latar-abu: #e9edf2;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -18,35 +28,67 @@ img {
     display: block;
 }
 
-button {
-    font-family: inherit;
-    background: #102d54;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #1b477d;
-}
-
 a {
     cursor: pointer;
 }
 
-header {
-    width: 100%;
-    height: 114px;
+input, textarea, select, button {
+    font-family: inherit;
+}
+
+input, textarea, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+button {
+    padding: 10px 18px;
+    background: var(--biru);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--biru-hover);
+}
+
+#katalog, #detail, #kontak {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+#katalog {
+    max-width: 1320px;
+}
+
+#katalog h1, #kontak h1 {
     margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 114px;
     padding: 12px 4%;
-    background: #102d54;
-    color: white;
+    background: var(--biru);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
 }
+
 
 .logo {
     display: flex;
@@ -68,7 +110,6 @@ header {
     font-size: 26px;
     font-weight: 700;
     white-space: nowrap;
-    color: white;
 }
 
 nav {
@@ -79,7 +120,7 @@ nav {
 }
 
 nav a {
-    color: white;
+    color: #fff;
     text-decoration: none;
     font-size: 16px;
     font-weight: 500;
@@ -87,6 +128,14 @@ nav a {
 
 nav a:hover {
     text-decoration: underline;
+}
+
+/* Menu Aktif */
+nav a.aktif {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
 }
 
 .pencarian {
@@ -102,12 +151,9 @@ nav a:hover {
     width: 24px;
 }
 
-/* HALAMAN*/
+/* BERANDA */
 
 main {
-    width: 100%;
-    margin: 0;
-    padding: 0;
     min-height: 450px;
 }
 
@@ -117,35 +163,16 @@ main {
 
 #beranda {
     display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
 }
 
-#beranda > .hero {
-    position: relative;
-    width: 100%;
-    height: 372px;
-    margin: 0;
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background: white;
-}
-
-/* HERO BERANDA*/
-
+/* Hero (banner paling atas) */
 .hero {
     position: relative;
-    width: 100%;
     height: 372px;
-    margin: 0;
     padding: 0 6%;
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: white;
 }
 
 .hero-content {
@@ -155,19 +182,19 @@ main {
 }
 
 .hero-content h1 {
-    color: #102d54;
+    margin: 0 0 5px;
+    color: var(--biru);
     font-size: 52px;
     line-height: 1.2;
-    margin: 0 0 5px;
 }
 
 .hero-content p {
     max-width: 440px;
-    color: #102d54;
+    margin: 0 0 18px;
+    color: var(--biru);
     font-size: 25px;
     font-weight: 700;
     line-height: 1.55;
-    margin: 0 0 18px;
 }
 
 .hero-content button {
@@ -200,8 +227,7 @@ main {
     object-position: right center;
 }
 
-/* SECTION BERANDA */
-
+/* Judul section "Kategori Produk" dan "Produk Unggulan" */
 .kategori-section,
 .unggulan-section {
     width: 92%;
@@ -215,11 +241,8 @@ main {
     align-items: center;
     justify-content: center;
     gap: 22px;
-
     margin: 0 10px 20px;
     font-size: 28px;
-    font-weight: 700;
-    text-align: center;
     white-space: nowrap;
 }
 
@@ -233,8 +256,7 @@ main {
     background: #9ba8b5;
 }
 
-/* KATEGORI */
-
+/* Kartu kategori */
 .kategori {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -242,11 +264,9 @@ main {
 }
 
 .kategori-card {
-    min-width: 0;
     min-height: 153px;
     padding: 10px;
-    background: #e9edf2;
-    border: none;
+    background: var(--latar-abu);
     border-radius: 4px;
     text-align: center;
     cursor: pointer;
@@ -270,71 +290,86 @@ main {
     font-weight: 500;
 }
 
-/* PRODUK */
-
-.kosong {
-    grid-column: 1 / -1;
-    padding: 50px 20px;
-    text-align: center;
-    color: #777;
-    font-size: 15px;
-}
+/* KARTU PRODUK */
 
 .produk {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 20px;
 }
 
 #produk-unggulan {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 55px;
-    margin: 0 -20px;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .card {
     min-width: 0;
     padding: 8px;
-    background: white;
-    border: 1px solid #9ba8b5;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+    background: #fff;
+    border: 1px solid var(--biru);
+    border-radius: 3px;
 }
 
 .card img {
     width: 100%;
-    height: 88px;
+    height: 90px;
     object-fit: contain;
     border: 1px solid #cbd3df;
+    border-radius: 3px;
 }
 
 .card h3 {
-    margin: 8px 3px;
-    font-size: 16px;
-    font-weight: 700;
+    margin: 8px 4px 0;
+    font-size: 14px;
+    font-weight: 800;
 }
 
-.card p {
-    margin: 5px 3px;
-    font-size: 14px;
+.card .harga {
+    margin: 6px 4px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.card .stok {
+    margin: 2px 4px 8px;
+    font-size: 11px;
+    color: var(--abu);
 }
 
 .card button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
-    border-radius: 3px;
+    padding: 8px;
     font-size: 13px;
     font-weight: 700;
+    border-radius: 3px;
+}
+
+/* Panah di tombol "Lihat Detail" */
+.card button::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: url("assets/icon/tandapanahkanan.png") center / contain no-repeat;
+}
+
+/* Pesan "Belum ada produk yang tersedia" */
+.kosong {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--abu);
+    font-size: 15px;
 }
 
 /* KATALOG */
-
-#katalog {
-    width: 92%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 35px 0;
-}
 
 .katalog-header {
     display: flex;
@@ -344,19 +379,12 @@ main {
     gap: 16px 30px;
 }
 
-#katalog h1 {
-    margin: 0;
-    font-size: 38px;
-    font-weight: 800;
-    color: #171717;
-    line-height: 1.15;
-}
-
 .katalog-header p {
     margin: 4px 0 0;
     font-size: 15px;
 }
 
+/* Kotak pencarian + ikon */
 .cari-wrap {
     position: relative;
     width: 100%;
@@ -375,14 +403,14 @@ main {
 
 #cari {
     width: 100%;
-    max-width: none;
     padding: 11px 12px 11px 42px;
     font-size: 14px;
-    border: 1px solid #eef0f4;
+    border-color: #eef0f4;
     border-radius: 2px;
     box-shadow: 0 6px 22px rgba(16, 45, 84, 0.12);
 }
 
+/* Filter di kiri, produk di kanan */
 .layout {
     display: grid;
     grid-template-columns: 255px minmax(0, 1fr);
@@ -391,12 +419,10 @@ main {
     align-items: start;
 }
 
-/* ---- Filter ---- */
-
-aside.filter {
-    padding: 0;
+/* Panel filter */
+.filter {
     background: #fff;
-    border: 1px solid #d5dbe3;
+    border: 1px solid var(--garis);
 }
 
 .filter-judul {
@@ -405,12 +431,11 @@ aside.filter {
     gap: 8px;
     margin: 0;
     padding: 9px 14px;
-    background: #102d54;
+    background: var(--biru);
     color: #fff;
     font-size: 15px;
 }
 
-.filter-judul svg,
 .filter-judul img {
     width: 18px;
     height: 18px;
@@ -418,8 +443,6 @@ aside.filter {
 
 .filter form {
     padding: 4px 14px 16px;
-    border: 0;
-    border-radius: 0;
 }
 
 .filter h4 {
@@ -431,12 +454,12 @@ aside.filter {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0;
     font-size: 12px;
     line-height: 1.35;
     cursor: pointer;
 }
 
+/* Kategori 2 kolom */
 .kategori-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -446,6 +469,7 @@ aside.filter {
     margin-top: 10px;
 }
 
+/* Checkbox buatan sendiri */
 .filter input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
@@ -460,9 +484,10 @@ aside.filter {
     cursor: pointer;
 }
 
+/* Saat dicentang: latar biru + tanda centang putih */
 .filter input[type="checkbox"]:checked {
-    background-color: #102d54;
-    border-color: #102d54;
+    background-color: var(--biru);
+    border-color: var(--biru);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5 9-10'/></svg>");
 }
 
@@ -481,7 +506,6 @@ aside.filter {
 .filter-harga input {
     flex: 1;
     min-width: 0;
-    margin: 0;
     padding: 8px;
     font-size: 12px;
 }
@@ -489,7 +513,7 @@ aside.filter {
 .filter-harga span {
     width: 18px;
     height: 2px;
-    background: #102d54;
+    background: var(--biru);
     font-size: 0;
 }
 
@@ -511,107 +535,50 @@ aside.filter {
     padding: 9px 8px;
     font-size: 14px;
     font-weight: 700;
-    border: 1.5px solid #102d54;
+    border: 1.5px solid var(--biru);
     border-radius: 4px;
 }
 
 .filter-tombol button[type="reset"] {
     background: #fff;
-    color: #102d54;
+    color: var(--biru);
 }
 
 .filter-tombol button[type="reset"]:hover {
     background: #eef2f8;
 }
 
-/* ---- Kartu produk katalog ---- */
-
-#daftar-produk {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px 26px;
-    margin-top: 0;
-}
-
-#daftar-produk .card {
-    padding: 8px;
-    background: #fff;
-    border: 1px solid #102d54;
-    border-radius: 3px;
-    box-shadow: none;
-}
-
-#daftar-produk .card img {
-    width: 100%;
-    height: 105px;
-    object-fit: contain;
-    border: 1px solid #cbd3df;
-    border-radius: 3px;
-}
-
-#daftar-produk .card h3 {
-    margin: 10px 4px 0;
-    font-size: 16px;
-    font-weight: 800;
-}
-
-#daftar-produk .card p:nth-of-type(1) {
-    margin: 8px 4px 0;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-}
-
-#daftar-produk .card p:nth-of-type(2) {
-    margin: 2px 4px 8px;
-    font-size: 12px;
-    color: #777;
-}
-
-#daftar-produk .card button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 3px;
-}
-
-#daftar-produk .card button::after {
-    content: "";
-    width: 15px;
-    height: 15px;
-    background: url("assets/icon/tandapanahkanan.png") center / contain no-repeat;
-}
-
-/* Menu navbar yang aktif */
-nav a.aktif {
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 8px;
-    text-decoration-thickness: 2px;
-}
-
-@media (max-width: 1100px) {
-    #daftar-produk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* DETAIL PRODUK */
 
 #detail {
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 35px 0;
+    max-width: 1000px;
 }
 
+.breadcrumb {
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    font-weight: 700;
+    color: #171717;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    margin: 0 4px;
+}
+
+/* Gambar di kiri, info di kanan */
 .detail {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    margin-top: 25px;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 35px;
+    margin-top: 14px;
+    align-items: start;
 }
 
 .detail-gambar {
@@ -620,46 +587,163 @@ nav a.aktif {
     gap: 12px;
 }
 
-.gambar-utama {
-    width: 100%;
-    height: 350px;
-    object-fit: contain;
-    border: 1px solid #ddd;
-}
-
 .thumbnail {
     display: flex;
     gap: 10px;
-    flex-wrap: wrap;
+    padding: 0 6px;
 }
 
 .thumbnail img {
-    width: 70px;
-    height: 70px;
+    width: calc((100% - 20px) / 3);
+    max-width: 100px;
+    aspect-ratio: 1 / 0.98;
     object-fit: contain;
-    border: 1px solid #ccc;
+    border: 1px solid var(--garis);
+    border-radius: 3px;
     cursor: pointer;
 }
 
+/* Slider foto */
+.slider-wrap {
+    position: relative;
+}
+
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    aspect-ratio: 1 / 0.935;
+    border: 1px solid var(--garis);
+    border-radius: 3px;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    scroll-snap-align: start;
+}
+
+/* Tombol panah kiri-kanan */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+    border-radius: 50%;
+    background: rgba(16, 45, 84, 0.75);
+}
+
+.slider-btn.kiri  { left: 8px; }
+.slider-btn.kanan { right: 8px; }
+
+/* Thumbnail yang sedang tampil */
+.thumbnail img:hover,
+.thumbnail img.aktif {
+    border-color: var(--biru);
+}
+
 .detail-info h2 {
-    margin-top: 0;
+    margin: 4px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.harga-stok {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 10px 0 14px;
+}
+
+.harga-stok h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* Label hijau "Stok: 150" */
+#detail-stok {
+    padding: 4px 16px;
+    background: #d9f2ec;
+    color: #2e8b6e;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+#detail-stok.habis {
+    background: #fde2e2;
+    color: #c0392b;
+}
+
+#detail-deskripsi {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.spesifikasi {
+    padding: 14px 18px;
+    background: #e6e9f0;
+    border-radius: 4px;
+}
+
+.spesifikasi h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
 }
 
 .spesifikasi-item {
     display: flex;
-    gap: 8px;
-    margin: 8px 0;
-    font-size: 14px;
+    margin: 3px 0;
+    font-size: 13px;
+}
+
+.spesifikasi-item span:first-child {
+    flex: 0 0 120px;
+}
+
+.btn-wa,
+.kontak-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 3px;
+    box-shadow: 0 4px 10px rgba(16, 45, 84, 0.25);
+}
+
+.btn-wa {
+    margin-top: 28px;
+    font-size: 15px;
+}
+
+.btn-wa img {
+    width: 22px;
+    height: 22px;
 }
 
 /* KONTAK */
-
-#kontak {
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 35px 0 60px;
-}
 
 .kontak-layout {
     display: grid;
@@ -668,22 +752,15 @@ nav a.aktif {
     align-items: start;
 }
 
-#kontak h1 {
-    margin: 0;
-    font-size: 38px;
-    font-weight: 800;
-    line-height: 1.15;
-    color: #171717;
-}
-
 .kontak-deskripsi {
-    margin: 4px 0 18px;
     max-width: 420px;
+    margin: 4px 0 18px;
     font-size: 15px;
     line-height: 1.6;
 }
 
-#kontak .contact-item {
+/* Baris ikon + teks (di Kontak dan Footer) */
+.contact-item {
     display: flex;
     align-items: flex-start;
     gap: 14px;
@@ -692,7 +769,7 @@ nav a.aktif {
     line-height: 1.6;
 }
 
-#kontak .contact-item img {
+.contact-item img {
     width: 22px;
     height: 22px;
     margin-top: 2px;
@@ -700,13 +777,12 @@ nav a.aktif {
     flex-shrink: 0;
 }
 
-#kontak .contact-item p {
-    margin: 0;
+.contact-item p {
     max-width: 300px;
+    margin: 0;
 }
 
 .peta {
-    width: 100%;
     max-width: 380px;
     margin-top: 28px;
     border: 1px solid #9ba8b5;
@@ -721,9 +797,8 @@ nav a.aktif {
     border: 0;
 }
 
-/* Form */
-
-#kontak .kontak-form {
+/* Kartu form di kanan */
+.kontak-form {
     margin-top: 60px;
     padding: 24px;
     background: #fff;
@@ -738,97 +813,54 @@ nav a.aktif {
     font-weight: 800;
 }
 
-#kontak .kontak-form input,
-#kontak .kontak-form textarea {
+.kontak-form input,
+.kontak-form textarea {
+    display: block;
     width: 100%;
     margin: 0 0 18px;
     padding: 12px 14px;
-    font-family: 'Poppins', sans-serif;
     font-size: 14px;
-    border: 1px solid #dfe4ec;
-    border-radius: 3px;
+    border-color: #dfe4ec;
     box-shadow: 0 2px 6px rgba(16, 45, 84, 0.08);
 }
 
-#kontak .kontak-form input {
+.kontak-form input {
     height: 62px;
     padding-bottom: 28px;
 }
 
-#kontak .kontak-form textarea {
+.kontak-form textarea {
     height: 150px;
     resize: vertical;
 }
 
-#kontak .kontak-form input::placeholder,
-#kontak .kontak-form textarea::placeholder {
+.kontak-form ::placeholder {
     color: #aaa;
 }
 
-#kontak .kontak-form input:focus,
-#kontak .kontak-form textarea:focus {
-    outline: 2px solid #102d54;
-    outline-offset: 0;
-}
-
-#kontak .kontak-form button {
-    width: 100%;
-    margin-top: 6px;
-    padding: 14px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    border-radius: 3px;
-    box-shadow: 0 4px 10px rgba(16, 45, 84, 0.25);
-}
-
-/* Aturan form global (dipakai juga oleh form filter katalog, jangan dihapus) */
-
-form {
-    padding: 22px;
-    border: 1px solid #d5dbe3;
-    border-radius: 4px;
-}
-
-form input,
-form textarea {
-    display: block;
-    width: 100%;
-    margin: 8px 0 15px;
-}
-
-form textarea {
-    height: 120px;
-    resize: vertical;
-}
-
-.contact-item {
-    margin: 12px 0;
+.kontak-form input:focus,
+.kontak-form textarea:focus {
+    outline: 2px solid var(--biru);
 }
 
 /* FOOTER */
 
 footer {
     position: relative;
-    width: 100%;
     margin-top: 40px;
     padding: 25px 4% 15px;
-    background: #102d54;
-    color: white;
+    background: var(--biru);
+    color: #fff;
     overflow: hidden;
 }
 
 .footer-content {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.5fr 0.5fr 1.5fr;
     gap: 55px;
     align-items: start;
-    position: relative;
-    z-index: 1;
-}
-
-.footer-about {
-    min-width: 0;
 }
 
 .footer-brand {
@@ -856,23 +888,22 @@ footer {
 }
 
 .footer-description {
-    margin: 12px 0 0;
     max-width: 520px;
+    margin: 12px 0 0;
     font-size: 14px;
     line-height: 1.6;
 }
 
 .footer-content h3 {
     margin: 12px 0 18px;
-    font-family: 'Montserrat', sans-serif;
     font-size: 19px;
 }
 
 .footer-links a {
     display: block;
-    color: white;
-    text-decoration: none;
     margin: 7px 0;
+    color: #fff;
+    text-decoration: none;
     font-size: 14px;
 }
 
@@ -887,7 +918,6 @@ footer {
 }
 
 footer .contact-item {
-    display: flex;
     align-items: center;
     gap: 12px;
     margin: 0;
@@ -898,8 +928,7 @@ footer .contact-item {
 footer .contact-icon {
     width: 23px;
     height: 23px;
-    object-fit: contain;
-    flex-shrink: 0;
+    margin-top: 0;
 }
 
 .circuit-decoration {
@@ -912,7 +941,6 @@ footer .contact-icon {
     object-position: right center;
     opacity: 0.7;
     pointer-events: none;
-    z-index: 0;
 }
 
 .copyright {
@@ -920,272 +948,100 @@ footer .contact-icon {
     z-index: 1;
     margin-top: 25px;
     padding-top: 15px;
-    border-top: 1px solid rgba(255,255,255,0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
     font-size: 11px;
 }
 
+/* RESPONSIF */
 
-/* RESPONSIVE HP */
+/* Laptop kecil / tablet */
+@media (max-width: 1100px) {
+    .produk,
+    #produk-unggulan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
-@media (max-width: 700px) {
+/* HP */
+@media (max-width: 360px) {
+
+    /* Header */
     header {
         height: auto;
         min-height: 90px;
-        padding: 12px 5%;
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
+        padding: 12px 5%;
     }
 
-    .logo img {
-        width: 50px;
-        height: 50px;
-    }
+    .logo           { gap: 8px; }
+    .logo img       { width: 50px; height: 50px; }
+    .logo::after    { font-size: 20px; }
 
-    .logo {
-        gap: 8px;
-    }
+    nav             { width: 100%; justify-content: center; gap: 20px; margin: 0; }
+    nav a           { font-size: 13px; }
+    .pencarian      { margin: 0; }
 
-    .logo::after {
-        font-size: 20px;
-    }
+    /* Hero */
+    .hero               { height: 380px; padding: 25px 6%; justify-content: center; }
+    .hero-content       { width: 100%; text-align: center; }
+    .hero-content h1    { font-size: 29px; }
+    .hero-content p     { margin: 0 auto 18px; font-size: 16px; }
+    .hero-image         { width: 100%; opacity: 0.25; }
 
-    nav {
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
-        margin: 0;
-    }
-
-    nav a {
-        font-size: 13px;
-    }
-
-    .pencarian {
-        margin: 0;
-    }
-
-    .hero {
-        height: 380px;
-        padding: 25px 6%;
-        justify-content: center;
-    }
-
-    .hero-content {
-        width: 100%;
-        text-align: center;
-    }
-
-    .hero-content h1 {
-        font-size: 35px;
-    }
-
-    .hero-content p {
-        margin: 0 auto 18px;
-        font-size: 19px;
-    }
-
-    .hero-image {
-        width: 100%;
-        opacity: 0.25;
-    }
-
-    .kategori-section,
-    .unggulan-section {
-        width: 92%;
-        margin-top: 25px;
-    }
-
+    /* Kategori + judul section */
     .kategori-section h2,
-    .unggulan-section h2 {
-        font-size: 21px;
-        gap: 10px;
-    }
+    .unggulan-section h2 { font-size: 18px; gap: 10px; }
 
-    .kategori {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
+    .kategori           { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kategori-card      { min-height: 135px; }
+    .kategori-card img  { height: 75px; }
+    .kategori-card p    { font-size: 13px; }
 
-    .kategori-card {
-        min-height: 135px;
-    }
-
-    .kategori-card img {
-        height: 75px;
-    }
-
-    .kategori-card p {
-        font-size: 13px;
-    }
-
+    /* Kartu produk: 2 kolom */
     .produk,
-    #produk-unggulan,
-    #daftar-produk {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 0;
-    }
+    #produk-unggulan    { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
-    .card h3 {
-        font-size: 13px;
-    }
+    .card               { padding: 6px; }
+    .card img           { height: 75px; }
+    .card h3            { font-size: 12px; }
+    .card .harga        { font-size: 13px; }
+    .card .stok         { font-size: 10px; }
+    .card button        { padding: 7px 4px; font-size: 11px; gap: 5px; }
+    .card button::after { width: 12px; height: 12px; }
 
+    /* Halaman 2 kolom jadi 1 kolom */
     .layout,
-    .detail {
-        grid-template-columns: 1fr;
-    }
+    .detail,
+    .kontak-layout      { grid-template-columns: 1fr; gap: 20px; }
 
-    #katalog,
-    #detail,
-    #kontak {
-        width: 92%;
-    }
-
-    /* Katalog */
-    #katalog h1 {
-        font-size: 28px;
-    }
-
-    .katalog-header p {
-        font-size: 13px;
-    }
-
-    .layout {
-        gap: 20px;
-    }
-
-    #daftar-produk {
-        gap: 10px;
-    }
-
-    #daftar-produk .card img {
-        height: 85px;
-    }
-
-    #daftar-produk .card h3 {
-        font-size: 13px;
-    }
-
-    #daftar-produk .card p:nth-of-type(1) {
-        font-size: 15px;
-    }
-
-    #daftar-produk .card button {
-        font-size: 12px;
-        padding: 8px;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .footer-content h3 {
-        margin: 5px 0 12px;
-    }
-
-    .footer-description {
-        max-width: 100%;
-    }
-}
-
-/* RESPONSIVE HP 360PX */
-
-@media (max-width: 360px) {
-    .hero-content h1 {
-        font-size: 29px;
-    }
-
-    .hero-content p {
-        font-size: 16px;
-    }
-
-    .kategori-section h2,
-    .unggulan-section h2 {
-        font-size: 18px;
-    }
-
-    .card {
-        padding: 6px;
-    }
-
-    .card h3 {
-        font-size: 12px;
-    }
-
-    .card p {
-        font-size: 12px;
-    }
+    /* Judul halaman */
+    #katalog h1,
+    #kontak h1          { font-size: 24px; }
+    .katalog-header p,
+    .kontak-deskripsi   { font-size: 12px; }
 
     /* Katalog */
-    #katalog h1 {
-        font-size: 24px;
-    }
+    #cari               { font-size: 13px; padding: 10px 10px 10px 38px; }
+    .cari-wrap img      { left: 10px; width: 16px; height: 16px; }
+    .filter form        { padding: 4px 10px 14px; }
+    .filter label       { font-size: 11px; gap: 6px; }
+    .kategori-grid      { gap: 8px 6px; }
 
-    .katalog-header p {
-        font-size: 12px;
-    }
+    /* Detail */
+    .detail-info h2,
+    .harga-stok h3      { font-size: 26px; }
+    .spesifikasi-item span:first-child { flex-basis: 120px; }
+    .breadcrumb         { font-size: 14px; }
 
-    #cari {
-        font-size: 13px;
-        padding: 10px 10px 10px 38px;
-    }
+    /* Kontak */
+    .contact-item       { font-size: 13px; }
+    .peta               { max-width: 100%; }
+    .peta iframe        { height: 220px; }
+    .kontak-form        { margin-top: 0; padding: 18px; }
+    .kontak-form button { font-size: 15px; }
 
-    .cari-wrap img {
-        left: 10px;
-        width: 16px;
-        height: 16px;
-    }
-
-    .filter form {
-        padding: 4px 10px 14px;
-    }
-
-    .filter label {
-        font-size: 11px;
-        gap: 6px;
-    }
-
-    .kategori-grid {
-        gap: 8px 6px;
-    }
-
-    #daftar-produk {
-        gap: 8px;
-    }
-
-    #daftar-produk .card {
-        padding: 6px;
-    }
-
-    #daftar-produk .card img {
-        height: 75px;
-    }
-
-    #daftar-produk .card h3 {
-        font-size: 12px;
-        margin: 8px 2px 0;
-    }
-
-    #daftar-produk .card p:nth-of-type(1) {
-        font-size: 13px;
-        margin: 6px 2px 0;
-    }
-
-    #daftar-produk .card p:nth-of-type(2) {
-        font-size: 10px;
-        margin: 2px 2px 6px;
-    }
-
-    #daftar-produk .card button {
-        font-size: 11px;
-        padding: 7px 4px;
-        gap: 5px;
-    }
-
-    #daftar-produk .card button::after {
-        width: 12px;
-        height: 12px;
-    }
+    /* Footer */
+    .footer-content     { grid-template-columns: 1fr; gap: 20px; }
+    .footer-content h3  { margin: 5px 0 12px; }
+    .footer-description { max-width: 100%; }
 }

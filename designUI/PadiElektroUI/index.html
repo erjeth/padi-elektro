@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -231,18 +230,16 @@
 
     <div class="detail">
 
-        <!-- Galeri Gambar -->
         <div class="detail-gambar">
-            <img id="gambar-utama" src="" alt="" class="gambar-utama">
-
-            <div id="daftar-gambar" class="thumbnail">
-                <!-- Thumbnail diisi JavaScript -->
+            <div class="slider-wrap">
+                <button type="button" class="slider-btn kiri" id="slider-kiri" aria-label="Foto sebelumnya">&#8249;</button>
+                <div class="slider" id="slider"></div>
+                <button type="button" class="slider-btn kanan" id="slider-kanan" aria-label="Foto berikutnya">&#8250;</button>
             </div>
+            <div id="daftar-gambar" class="thumbnail"></div>
         </div>
 
-        <!-- Informasi Produk -->
         <div class="detail-info">
-
             <h2 id="detail-nama"></h2>
 
             <div class="harga-stok">
@@ -254,16 +251,13 @@
 
             <div class="spesifikasi">
                 <h3>Spesifikasi</h3>
-                <div id="daftar-spesifikasi">
-                    <!-- Spesifikasi diisi JavaScript -->
-                </div>
+                <div id="daftar-spesifikasi"></div>
             </div>
 
-            <button type="button" onclick="halaman('kontak')">
-                <img src="assets/icon/iconWAwhite.png" alt="">
+            <button type="button" class="btn-wa" onclick="hubungiWA()">
+                <img src="assets/icon/iconWA.png" alt="">
                 Hubungi via WhatsApp
             </button>
-
         </div>
     </div>
 </section>
