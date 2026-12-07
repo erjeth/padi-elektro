@@ -1,7 +1,9 @@
 /* DATA */
 
 function rapikan(p) {
-    const gambar = Array.isArray(p.gambar) ? p.gambar : [p.gambar];
+    const gambar = Array.isArray(p.gambar)
+        ? p.gambar
+        : [p.gambar];
 
     return {
         ...p,
@@ -12,7 +14,8 @@ function rapikan(p) {
     };
 }
 
-const dataProduk = ambilProduk().map(rapikan);
+const dataProduk = produk.map(rapikan);
+
 let produkTerpilih = null;
 
 /* NAVIGASI */
@@ -22,24 +25,33 @@ function halaman(id, kategori, tanpaRiwayat) {
         item.style.display = "none";
     });
 
-    document.getElementById(id).style.display = "block";
+    const halamanTujuan = document.getElementById(id);
+
+    if (!halamanTujuan) return;
+
+    halamanTujuan.style.display = "block";
 
     const menu = id === "detail" ? "katalog" : id;
+
     document.querySelectorAll("nav a").forEach(function(a) {
-        a.classList.toggle("aktif", a.getAttribute("href") === "#" + menu);
+        a.classList.toggle(
+            "aktif",
+            a.getAttribute("href") === "#" + menu
+        );
     });
 
     if (id === "katalog" && kategori) {
         pilihKategori(kategori);
     }
 
-    // simpan halaman di URL (kecuali detail, diatur di lihatDetail)
     if (!tanpaRiwayat && id !== "detail") {
         history.pushState(null, "", "#" + id);
     }
 
     window.scrollTo(0, 0);
 }
+
+window.halaman = halaman;
 
 /* KARTU PRODUK */
 
