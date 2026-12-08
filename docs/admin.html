@@ -1,51 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padi Elektro</title>
+    <title>Dashboard Admin - Padi Elektro</title>
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-<section id="admin" class="halaman">
-    <h1>Dashboard Admin</h1>
-    <h3>Manajemen Produk</h3>
+<header>
+    <div class="logo">
+        <img src="assets/logo.png" alt="Logo">
+        <h2>Padi Elektro</h2>
+    </div>
+    <h2>Dashboard Admin</h2>
+</header>
 
-    <button onclick="tambah()">+ Tambah Produk</button>
+<main>
+    <section class="manajemen">
+        <div class="judul">
+            <h3>▤ Manajemen Produk</h3>
+            <button onclick="tambah()">+ Tambah Produk</button>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Gambar</th>
-                <th>Nama Produk</th>
-                <th>Kategori</th>
-                <th>Harga</th>
-                <th>Stok</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody id="tabel">
-            <tr>
-                <td>Gambar</td>
-                <td>Resistor 1K Ohm</td>
-                <td>Elektronika</td>
-                <td>Rp500</td>
-                <td>150</td>
-                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
-            </tr>
-            <tr>
-                <td>Gambar</td>
-                <td>Resistor 10K Ohm</td>
-                <td>Elektronika</td>
-                <td>Rp500</td>
-                <td>120</td>
-                <td><button onclick="edit()">Edit</button> <button onclick="hapus(this)">Hapus</button></td>
-            </tr>
-        </tbody>
-    </table>
-</section>
+        <div class="filter">
+            <input type="text" id="cari" placeholder="Cari produk...">
 
-<script src="script.js"></script>
+            <select id="kategori">
+                <option value="">Semua Kategori</option>
+                <option>Komponen Elektronika</option>
+                <option>Power Supply</option>
+                <option>Saklar & Konektor</option>
+                <option>Kabel & Aksesori</option>
+                <option>PCB & Modul</option>
+            </select>
+
+            <select id="urutan">
+                <option value="terbaru">Urutkan: Terbaru</option>
+                <option value="termurah">Harga Terendah</option>
+                <option value="termahal">Harga Tertinggi</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Gambar</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabel"></tbody>
+        </table>
+
+        <div class="bawah">
+            <strong id="jumlah"></strong>
+            <div class="pagination">
+                <button>‹</button>
+                <button class="aktif">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>...</button>
+                <button>21</button>
+                <button>›</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="admin.js"></script>
 </body>
 </html>
