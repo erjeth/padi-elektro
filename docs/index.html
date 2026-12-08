@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padi Elektro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="assets/image/logo.png" alt="Padi Elektro">
+    </div>
+
+    <nav>
+        <a href="#beranda" onclick="halaman('beranda'); return false;">Beranda</a>
+        <a href="#katalog" onclick="halaman('katalog'); return false;">Katalog</a>
+        <a href="#kontak" onclick="halaman('kontak'); return false;">Kontak</a>
+    </nav>
+
+    <div class="pencarian">
+        <button type="button" aria-label="Buka katalog produk"
+                onclick="halaman('katalog')">
+            <img src="assets/icon/searchWhite.png" alt="">
+        </button>
+    </div>
+</header>
+
+<main>
+
+<section id="beranda" class="halaman">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Padi Elektro</h1>
+            <p>Solusi Sparepart Elektronik untuk Kebutuhan Anda</p>
+            <button onclick="halaman('katalog')">
+                Lihat Katalog
+                <img src="assets/icon/tandapanahkanan.png" alt="">
+            </button>
+        </div>
+
+        <div class="hero-image">
+            <img src="assets/image/hero-bg.png" alt="Ilustrasi rangkaian elektronik">
+        </div>
+    </div>
+
+<section class="kategori-section">
+    <h2>Kategori Produk</h2>
+    
+    <div class="kategori">
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Komponen Elektronika')">
+            <img src="assets/image/komponen.JPG" alt="Komponen Elektronika">
+            <p>Komponen Elektronika</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Power Supply')">
+            <img src="assets/image/powersupply.jfif" alt="Power Supply">
+            <p>Power Supply</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Saklar & Konektor')">
+            <img src="assets/image/saklar.jfif" alt="Saklar & Konektor">
+            <p>Saklar & Konektor</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Kabel & Aksesori')">
+            <img src="assets/image/kabel.jfif" alt="Kabel & Aksesori">
+            <p>Kabel & Aksesori</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'PCB & Modul')">
+            <img src="assets/image/pcbmodul.jfif" alt="PCB & Modul">
+            <p>PCB & Modul</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Peralatan Servis')">
+            <img src="assets/image/alatservis.jfif" alt="Peralatan Servis">
+            <p>Peralatan Servis</p>
+        </div>
+
+        <div class="kategori-card"
+            onclick="halaman('katalog', 'Lainnya')">
+            <img src="assets/icon/lainnya.png" alt="Lainnya">
+            <p>Lainnya</p>
+        </div>
+
+    </div>
+</section>
+
+    <section class="unggulan-section">
+        <h2>Produk Unggulan</h2>
+        <div class="produk" id="produk-unggulan">
+            <!-- Produk akan diisi melalui JavaScript -->
+        </div>
+    </section>
+
+</section>
+
+<section id="katalog" class="halaman">
+    <div class="katalog-header">
+        <div>
+            <h1>Katalog Produk</h1>
+            <p>Temukan sparepart elektronik yang Anda butuhkan.</p>
+        </div>
+
+        <div class="cari-wrap">
+            <img src="assets/icon/searchBlack.png" alt="">
+            <input type="text" id="cari" placeholder="Cari produk..."
+                aria-label="Cari produk" oninput="cariProduk()">
+        </div>
+    </div>
+
+    <div class="layout">
+        <aside class="filter">
+            <h3 class="filter-judul">
+                <img src="assets/icon/filter.png" alt="">
+                Filter Produk
+            </h3>
+
+            <form onreset="setTimeout(cariProduk, 0)">
+            <div class="filter-kategori">
+                <h4>Kategori</h4>
+
+                <label>
+                    <input type="checkbox" id="kategori-semua"
+                        name="kategori" value="Semua" checked>
+                    Semua Kategori
+                </label>
+
+                <div class="kategori-grid">
+                    <label>
+                        <input type="checkbox" id="kategori-1" name="kategori" value="Komponen Elektronika">
+                        Komponen Elektronika
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-2" name="kategori" value="Power Supply">
+                        Power Supply
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-3" name="kategori" value="Saklar & Konektor">
+                        Saklar &amp; Konektor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-7" name="kategori" value="Lainnya">
+                        Lainnya
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-4" name="kategori" value="Kabel & Aksesori">
+                        Kabel &amp; Aksesori
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-5" name="kategori" value="PCB & Modul">
+                        PCB &amp; Modul
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="kategori-6" name="kategori" value="Peralatan Servis">
+                        Peralatan Servis
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-harga">
+                <h4>Harga</h4>
+                <input type="number" id="harga-min" name="harga_min"
+                       min="0" placeholder="Rp Min" aria-label="Harga minimum">
+                <span>—</span>
+                <input type="number" id="harga-max" name="harga_max"
+                       min="0" placeholder="Rp Max" aria-label="Harga maksimum">
+            </div>
+
+            <div class="filter-stok">
+                <h4>Stok</h4>
+                <label>
+                    <input type="checkbox" id="stok-tersedia"
+                           name="stok" value="tersedia">
+                    Tersedia saja
+                </label>
+            </div>
+
+            <div class="filter-urut">
+                <h4>Urutkan Berdasarkan</h4>
+                <select id="urutan" name="urutan">
+                    <option value="relevan">Paling Relevan</option>
+                    <option value="termurah">Harga Terendah</option>
+                    <option value="termahal">Harga Tertinggi</option>
+                    <option value="nama">Nama Produk</option>
+                </select>
+            </div>
+
+            <div class="filter-tombol">
+                <button type="button" onclick="cariProduk()">Terapkan</button>
+                <button type="reset">Reset Filter</button>
+            </div>
+
+            </form>
+        </aside>
+
+            <div class="katalog-hasil">
+                <div class="produk" id="daftar-produk">
+                    <!-- Kartu produk dibuat melalui JavaScript berdasarkan data.js -->
+                </div>
+
+                <div id="pagination"></div>
+            </div>
+    </div>
+</section>
+
+
+<section id="detail" class="halaman">
+
+    <div class="breadcrumb">
+        <a href="#beranda" onclick="halaman('beranda'); return false;">Beranda</a>
+        <span>&gt;</span>
+        <a href="#katalog" onclick="halaman('katalog'); return false;">Katalog</a>
+        <span>&gt;</span>
+        <span id="breadcrumb-produk">Detail Produk</span>
+    </div>
+
+    <div class="detail">
+
+        <div class="detail-gambar">
+            <div class="slider-wrap">
+                <button type="button" class="slider-btn kiri" id="slider-kiri" aria-label="Foto sebelumnya">&#8249;</button>
+                <div class="slider" id="slider"></div>
+                <button type="button" class="slider-btn kanan" id="slider-kanan" aria-label="Foto berikutnya">&#8250;</button>
+            </div>
+            <div id="daftar-gambar" class="thumbnail"></div>
+        </div>
+
+        <div class="detail-info">
+            <h2 id="detail-nama"></h2>
+
+            <div class="harga-stok">
+                <h3 id="detail-harga"></h3>
+                <span id="detail-stok"></span>
+            </div>
+
+            <p id="detail-deskripsi"></p>
+
+            <div class="spesifikasi">
+                <h3>Spesifikasi</h3>
+                <div id="daftar-spesifikasi"></div>
+            </div>
+
+            <button type="button" class="btn-wa" onclick="hubungiWA()">
+                <img src="assets/icon/iconWA.png" alt="">
+                Hubungi via WhatsApp
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="kontak" class="halaman">
+    <div class="kontak-layout">
+
+        <div class="kontak-info">
+            <h1>Kontak Kami</h1>
+            <p class="kontak-deskripsi">Hubungi kami untuk pemesanan, informasi lebih lanjut atau pertanyaan mengenai produk.</p>
+
+            <div class="contact-item">
+                <img src="assets/icon/iconWAyellow.png" alt="">
+                <p>+62 815-2167-6067</p>
+            </div>
+
+            <div class="contact-item">
+                <img src="assets/icon/lokasi.png" alt="">
+                <p>Jl. Raya Sruni No. 155, Kec. Gedangan, Kabupaten Sidoarjo, Jawa Timur</p>
+            </div>
+
+            <div class="peta">
+                <iframe
+                    title="Lokasi Toko Padi Elektro"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.580791592523!2d112.72699700000003!3d-7.400778200000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7e5003100700f%3A0xd5268503bfa3e1e7!2sPADI%20Elektro!5e0!3m2!1sid!2sid!4v1796605805434!5m2!1sid!2sid"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+        </div>
+
+        <form class="kontak-form" onsubmit="kirim(event)">
+            <h3>Kirim Pesan</h3>
+            <input type="text" id="nama" name="nama" placeholder="Nama" aria-label="Nama" required>
+            <textarea id="pesan" name="pesan" placeholder="Pesan Anda..." aria-label="Pesan Anda" required></textarea>
+            <button type="submit">Kirim Pesan</button>
+        </form>
+
+    </div>
+</section>
+</main>
+
+<footer>
+    <img src="assets/image/circuit.png" alt="" class="circuit-decoration" aria-hidden="true">
+    <div class="footer-content">
+      <section class="footer-about">
+        <div class="footer-brand">
+            <img class="brand-logo" src="assets/image/logo.png" alt="logo padi elektro">
+            <div><strong>Padi Elektro</strong>
+                <p class="footer-tagline">Solusi Sparepart Elektronik untuk Kebutuhan Anda</p>
+            </div>
+        </div>
+        <p class="footer-description">Menyediakan berbagai komponen dan sparepart elektronik untuk keperluan perbaikan maupun perakitan.</p>
+      </section>
+
+      <section>
+        <h3>Navigasi</h3>
+        <div class="footer-links">
+            <a href="#" onclick="halaman('beranda'); return false;">Beranda</a>
+            <a href="#" onclick="halaman('katalog'); return false;">Katalog Produk</a>
+            <a href="#" onclick="halaman('kontak'); return false;">Kontak</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Hubungi Kami</h3>
+        <div class="contact-list">
+          <div class="contact-item"><img src="assets/icon/lokasi.png" alt="" class="contact-icon"><span>Jl. Raya Sruni No. 155, Kec. Gedangan,<br>Kabupaten Sidoarjo, Jawa Timur</span></div>
+          <div class="contact-item"><img src="assets/icon/iconWAyellow.png" alt="" class="contact-icon"><span>+62 815-2167-6067</span></div>
+          <div class="contact-item"><img src="assets/icon/gmail.png" alt="" class="contact-icon"><span>mochbissolikhin@gmail.com</span></div>
+        </div>
+      </section>
+
+    </div>
+    <div class="copyright">© 2026 Padi Elektro. All Rights Reserved.</div>
+  </footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

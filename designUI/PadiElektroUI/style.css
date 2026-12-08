@@ -79,35 +79,34 @@ header {
     top: 0;
     z-index: 1000;
 
-    height: 114px;
-    padding: 12px 4%;
+    height: 75px;
+    padding: 6px 4%;
     background: var(--biru);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 15px;
 }
-
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
     flex-shrink: 0;
 }
 
 .logo img {
-    width: 76px;
-    height: 76px;
+    width: 58px;
+    height: 58px;
     object-fit: contain;
-    border-radius: 15px;
+    border-radius: 12px;
 }
 
 .logo::after {
     content: "Padi Elektro";
     font-family: 'Montserrat', sans-serif;
-    font-size: 26px;
+    font-size: 21px;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -115,14 +114,14 @@ header {
 nav {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 22px;
     margin-left: auto;
 }
 
 nav a {
     color: #fff;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
 }
 
@@ -130,16 +129,15 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* Menu Aktif */
 nav a.aktif {
     font-weight: 700;
     text-decoration: underline;
-    text-underline-offset: 8px;
+    text-underline-offset: 6px;
     text-decoration-thickness: 2px;
 }
 
 .pencarian {
-    margin-left: 35px;
+    margin-left: 20px;
 }
 
 .pencarian button {
@@ -148,7 +146,7 @@ nav a.aktif {
 }
 
 .pencarian img {
-    width: 24px;
+    width: 20px;
 }
 
 /* BERANDA */
@@ -469,7 +467,7 @@ main {
     margin-top: 10px;
 }
 
-/* Checkbox buatan sendiri */
+/* Checkbox */
 .filter input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
@@ -546,6 +544,56 @@ main {
 
 .filter-tombol button[type="reset"]:hover {
     background: #eef2f8;
+}
+
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 35px 0 20px;
+}
+
+.pagination button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #d5dbe3;
+    border-radius: 8px;
+    background: white;
+    color: #102d54;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagination button:hover {
+    background: #e9edf2;
+}
+
+.pagination button.aktif {
+    background: #102d54;
+    color: white;
+    border-color: #102d54;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination button img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
 /* DETAIL PRODUK */
@@ -1026,6 +1074,19 @@ footer .contact-icon {
     .filter form        { padding: 4px 10px 14px; }
     .filter label       { font-size: 11px; gap: 6px; }
     .kategori-grid      { gap: 8px 6px; }
+
+    /* Pagination */
+    .pagination {
+        gap: 5px;
+        margin-top: 25px;
+    }
+
+    .pagination button {
+        min-width: 32px;
+        height: 34px;
+        padding: 0 7px;
+        font-size: 12px;
+    }
 
     /* Detail */
     .detail-info h2,

@@ -118,6 +118,9 @@ function tampilUnggulan() {
 
 /* FILTER KATALOG */
 
+const produkPerHalaman = 12;
+let halamanAktif = 1;
+
 function pilihKategori(nama) {
     const kotak = document.querySelectorAll('input[name="kategori"]');
 
@@ -132,7 +135,99 @@ function pilihKategori(nama) {
     cariProduk();
 }
 
-function cariProduk() {
+function tampilkanKatalog(daftar) {
+    const totalHalaman = Math.ceil(daftar.length / produkPerHalaman);
+
+    if (halamanAktif > totalHalaman) {
+        halamanAktif = Math.max(1, totalHalaman);
+    }
+
+    const awal = (halamanAktif - 1) * produkPerHalaman;
+    const akhir = awal + produkPerHalaman;
+
+    const produkHalaman = daftar.slice(awal, akhir);
+
+    tampilkan(
+        document.getElementById("daftar-produk"),
+        produkHalaman
+    );
+
+    const pagination = document.getElementById("pagination");
+    pagination.replaceChildren();
+
+    if (totalHalaman <= 1) return;
+
+    const navigasi = document.createElement("div");
+    navigasi.className = "pagination";
+
+    // Tombol Previous
+    const sebelumnya = document.createElement("button");
+    sebelumnya.type = "button";
+    sebelumnya.disabled = halamanAktif === 1;
+
+    const gambarSebelumnya = document.createElement("img");
+    gambarSebelumnya.src = "assets/icon/previous.png";
+    gambarSebelumnya.alt = "Previous";
+
+    sebelumnya.appendChild(gambarSebelumnya);
+    sebelumnya.addEventListener("click", function() {
+        gantiHalaman(halamanAktif - 1);
+    });
+
+    navigasi.appendChild(sebelumnya);
+
+    // Nomor halaman
+    for (let i = 1; i <= totalHalaman; i++) {
+        const tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.textContent = i;
+
+        tombol.classList.toggle("aktif", i === halamanAktif);
+
+        tombol.addEventListener("click", function() {
+            gantiHalaman(i);
+        });
+
+        navigasi.appendChild(tombol);
+    }
+
+    // Tombol Next
+    const selanjutnya = document.createElement("button");
+    selanjutnya.type = "button";
+    selanjutnya.disabled = halamanAktif === totalHalaman;
+
+    const gambarSelanjutnya = document.createElement("img");
+    gambarSelanjutnya.src = "assets/icon/next.png";
+    gambarSelanjutnya.alt = "Next";
+
+    selanjutnya.appendChild(gambarSelanjutnya);
+    selanjutnya.addEventListener("click", function() {
+        gantiHalaman(halamanAktif + 1);
+    });
+
+    navigasi.appendChild(selanjutnya);
+
+    pagination.appendChild(navigasi);
+
+    // Informasi jumlah produk
+    const informasi = document.createElement("p");
+    informasi.className = "pagination-info";
+    informasi.textContent =
+        `Menampilkan ${awal + 1}–${Math.min(akhir, daftar.length)} dari ${daftar.length} produk`;
+
+    pagination.appendChild(informasi);
+}
+
+function gantiHalaman(nomor) {
+    halamanAktif = nomor;
+    cariProduk(false);
+}
+
+function cariProduk(resetHalaman = true) {
+    if (resetHalaman) {
+        halamanAktif = 1;
+    }
+
     const kata = document.getElementById("cari").value.toLowerCase().trim();
     const dipilih = [...document.querySelectorAll('input[name="kategori"]:checked')]
         .map(function(k) { return k.value; });
@@ -156,7 +251,7 @@ function cariProduk() {
     if (urutan === "termahal") hasil.sort(function(a, b) { return b.harga - a.harga; });
     if (urutan === "nama") hasil.sort(function(a, b) { return a.nama.localeCompare(b.nama); });
 
-    tampilkan(document.getElementById("daftar-produk"), hasil);
+    tampilkanKatalog(hasil);
 }
 
 document.querySelectorAll('input[name="kategori"]').forEach(function(k) {
