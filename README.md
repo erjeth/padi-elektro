@@ -1,5 +1,13 @@
 # Website Katalog Produk Toko Padi Elektro
 
+## Anggota Kelompok 8
+
+| No. | Nama                          | NRP        |
+|---|-------------------------------|------------|
+| 1 | Selly Aisyah                  | 5053251002 |
+| 2 | Reza                          | 5053251050 |
+| 3 | Achmad Mirza Arzheta Rahman   | 5053251011 |
+
 ## Deskripsi
 
 Website Katalog Produk Toko Padi Elektro merupakan website yang dikembangkan untuk membantu pelanggan memperoleh informasi mengenai berbagai produk dan komponen elektronik yang tersedia. Website ini memungkinkan pelanggan melihat katalog produk, mencari produk, memfilter berdasarkan kategori, serta melihat informasi detail produk yang meliputi gambar, harga, stok, deskripsi, dan spesifikasi.
