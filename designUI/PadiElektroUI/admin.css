@@ -11,6 +11,71 @@ body {
     color: #222;
 }
 
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #eef1f5;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000012;
+    text-align: center;
+}
+
+.login-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.login-card h2 {
+    color: #102d54;
+    font-size: 25px;
+}
+
+.login-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin: 8px 0 28px;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card .form-group {
+    margin-bottom: 18px;
+}
+
+.btn-login {
+    width: 100%;
+    background: #102d54;
+    color: white;
+    padding: 13px;
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login-footer {
+    color: #999;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* HEADER */
+
 header {
     background: #102d54;
     color: white;
@@ -20,7 +85,8 @@ header {
     align-items: center;
 }
 
-.logo {
+.logo,
+.header-kanan {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -36,6 +102,14 @@ header h2 {
     font-size: 20px;
 }
 
+#logout {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff50;
+}
+
+/* DASHBOARD */
+
 main {
     max-width: 1100px;
     margin: 30px auto;
@@ -45,7 +119,7 @@ main {
 .manajemen {
     background: white;
     padding: 20px;
-    border-radius: 5px;
+    border-radius: 6px;
     box-shadow: 0 3px 15px #0001;
 }
 
@@ -57,17 +131,24 @@ main {
 }
 
 .judul h3 {
-    color: #222;
+    font-size: 17px;
 }
 
 button {
     border: none;
-    padding: 9px 13px;
+    padding: 10px 14px;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: 0.2s;
 }
 
-.judul button {
+button:hover {
+    filter: brightness(0.94);
+}
+
+.btn-tambah,
+.btn-simpan {
     background: #12396c;
     color: white;
 }
@@ -83,11 +164,27 @@ button {
 }
 
 .filter input,
-.filter select {
-    padding: 9px;
+.filter select,
+.form-group input,
+.form-group select {
+    padding: 10px;
     border: 1px solid #ccc;
-    border-radius: 3px;
+    border-radius: 5px;
     background: white;
+    outline: none;
+}
+
+.filter input:focus,
+.filter select:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #174b87;
+}
+
+/* TABEL PRODUK */
+
+.table-wrapper {
+    overflow-x: auto;
 }
 
 table {
@@ -96,7 +193,8 @@ table {
     font-size: 12px;
 }
 
-th, td {
+th,
+td {
     padding: 12px 10px;
     border-bottom: 1px solid #ddd;
     text-align: left;
@@ -115,13 +213,21 @@ td img {
 .edit {
     background: #c8e2ff;
     color: #174b87;
-    margin-right: 8px;
+    margin-right: 6px;
 }
 
 .hapus {
     background: #ffd0d0;
     color: #a52c2c;
 }
+
+.kosong {
+    text-align: center;
+    padding: 35px;
+    color: #888;
+}
+
+/* PAGINATION */
 
 .bawah {
     display: flex;
@@ -147,12 +253,241 @@ td img {
     color: white;
 }
 
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* MODAL */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 45, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 1000;
+}
+
+.overlay.aktif {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 50px #0003;
+    animation: muncul 0.2s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.modal-header h3,
+.modal-kecil h3 {
+    color: #102d54;
+    margin-bottom: 6px;
+}
+
+.modal-header p,
+.modal-kecil p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tutup {
+    background: transparent;
+    font-size: 25px;
+    color: #777;
+    padding: 0 5px;
+}
+
+/* FORM PRODUK */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    font-size: 13px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* UPLOAD GAMBAR */
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #174b87;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.upload-area:hover {
+    background: #f5f8fc;
+    border-color: #174b87;
+}
+
+.upload-area small {
+    color: #888;
+    font-weight: normal;
+}
+
+#previewGambar {
+    display: none;
+    max-width: 150px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+#previewGambar.ada {
+    display: block;
+}
+
+/* TOMBOL MODAL */
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.btn-batal {
+    background: #edf0f4;
+    color: #333;
+}
+
+.btn-simpan {
+    background: #12396c;
+    color: white;
+}
+
+.btn-hapus {
+    background: #d94343;
+    color: white;
+}
+
+/* MODAL HAPUS */
+
+.modal-kecil {
+    max-width: 380px;
+    text-align: center;
+}
+
+.hapus-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ffe1e1;
+    color: #c03939;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+/* NOTIFIKASI */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #102d54;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 2000;
+}
+
+.toast.aktif {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 650px) {
     header {
-        padding: 15px;
+        padding: 13px 15px;
     }
 
     header h2 {
+        font-size: 14px;
+    }
+
+    .logo {
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-kanan {
+        gap: 8px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+
+    .judul {
+        gap: 10px;
+    }
+
+    .judul h3 {
         font-size: 14px;
     }
 
@@ -161,14 +496,34 @@ td img {
     }
 
     .manajemen {
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 650px;
+        padding: 14px;
     }
 
     .bawah {
-        min-width: 650px;
+        gap: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .modal {
+        padding: 18px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
     }
 }
