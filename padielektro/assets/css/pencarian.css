@@ -1,6 +1,5 @@
 #daftar-produk > .pesan-status,
-#daftar-produk > .info-hasil,
-#daftar-produk > .paginasi {
+#daftar-produk > .info-hasil {
     grid-column: 1 / -1;
 }
 
@@ -44,34 +43,4 @@
 .card .stok-habis {
     color: #b3261e;
     font-weight: 600;
-}
-
-.paginasi {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 10px;
-}
-
-.paginasi button {
-    min-width: 38px;
-    padding: 8px 12px;
-    border: 1px solid #102d54;
-    border-radius: 3px;
-    background: white;
-    color: #102d54;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.paginasi button.aktif {
-    background: #102d54;
-    color: white;
-}
-
-.paginasi button:disabled {
-    border-color: #cbd3df;
-    color: #9ba8b5;
-    cursor: default;
 }

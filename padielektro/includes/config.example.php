@@ -1,6 +1,6 @@
 <?php
 
-define('APP_ENV', 'development');
+define('APP_ENV', 'production');
 
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'padi_elektro');

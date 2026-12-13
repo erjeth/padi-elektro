@@ -32,7 +32,7 @@ if (strlen($password) < 8 || strlen($password) > 72) {
     exit(1);
 }
 
-$hash = password_hash($password, PASSWORD_DEFAULT);
+$hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 10]);
 
 echo "\nJalankan SQL berikut di tab SQL phpMyAdmin pada database aplikasi:\n\n";
 echo "INSERT INTO admin (username, password_hash) VALUES ('" . $username . "', '" . $hash . "');\n";

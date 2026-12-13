@@ -169,7 +169,7 @@ Catatan data uji: semua nama produk berawalan `[DUMMY]` dan deskripsinya memuat 
 | E15 | `?q=' OR '1'='1`, `?q=x'); DROP TABLE produk; --`, `?q=%' OR 1=1 --` | 0 produk, tanpa error, tabel utuh |
 | E16 | `?q=<b>` | Produk "Uji karakter" tampil; teks dikembalikan apa adanya dalam JSON |
 | E17 | `?foo=bar` | Diabaikan, 9 produk |
-| E18 | POST atau DELETE ke `produk-list.php` dan `kategori-list.php` | HTTP 405, header `Allow: GET` |
+| E18 | POST atau DELETE ke `produk-list.php` dan `kategori-list.php` | HTTP 405, header `Allow: GET, HEAD`; HEAD dijawab HTTP 200 |
 | E19 | Ubah `DB_PASS` salah | HTTP 500 berformat JSON; mode development menyertakan `detail`, production tidak |
 
 ### Paginasi
@@ -256,3 +256,7 @@ Login lebih dulu. Siapkan berkas uji: JPG, PNG, dan WebP sungguhan; satu berkas 
 Skenario J1 sampai J10 di atas diulang pada `index.html` asli milik Reza dan Selly, ditambah: gambar unggahan termuat (`naturalWidth` lebih dari 0), produk tanpa foto memakai gambar pengganti, kategori berupa nama dipetakan ke id, kotak "Semua Kategori" saling meniadakan, `halaman('katalog', 'Power Supply')` memilih kategori, kategori yang belum ada di database memberi hasil kosong tanpa error, lima produk terbaru tampil di beranda, nama produk berisi `<b>` tampil sebagai teks.
 
 Hasil yang dicatat pada pengembangan: seluruh skenario di atas sesuai harapan di Apache 2.4 dengan `mod_php` 8.3 dan MariaDB 10.11 (termasuk pemeriksaan `.htaccess` V2 dan V3, yang sebelumnya tidak dapat diuji); 36 pemeriksaan otomatis pada front-end lolos. Pemeriksaan `.htaccess` folder lain (`includes/`, `database/`, `admin/partials/`) juga memberi HTTP 403 di Apache. Belum diuji: XAMPP di Windows dan InfinityFree.
+
+## Tambahan Fase 8
+
+Endpoint `api/produk-detail.php` dan integrasi detail diuji otomatis di lingkungan pengembangan (kode 200, 400, 404, 405, HEAD; detail, tautan `#detail-N`, tombol Back, tombol WhatsApp, id tidak ada). Skenario untuk Anda jalankan ada di `docs/TEST-CASES.md`: SR-23 sampai SR-26, FE-14 sampai FE-20, dan kelompok Deployment di InfinityFree (IF-01 sampai IF-16).

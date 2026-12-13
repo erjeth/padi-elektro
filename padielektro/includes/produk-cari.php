@@ -299,3 +299,25 @@ function cariProduk(PDO $pdo, array $filter): array
         'filter'   => $filter,
     ];
 }
+
+function detailProduk(PDO $pdo, int $id): ?array
+{
+    $stmt = $pdo->prepare(
+        'SELECT p.id_produk, p.id_kategori, p.nama_produk, p.deskripsi, p.harga_jual, p.stok, p.gambar, k.nama_kategori
+         FROM produk p
+         JOIN kategori k ON k.id_kategori = p.id_kategori
+         WHERE p.id_produk = ?'
+    );
+    $stmt->execute([$id]);
+    $baris = $stmt->fetch();
+
+    if (!$baris) {
+        return null;
+    }
+
+    $produk = bentukProduk($baris);
+    unset($produk['deskripsi_ringkas']);
+    $produk['deskripsi'] = (string) ($baris['deskripsi'] ?? '');
+
+    return $produk;
+}

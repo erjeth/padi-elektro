@@ -12,19 +12,7 @@ const ADMIN_PER_PAGE = 15;
 
 $pdo = getConnection();
 $total = countProduk($pdo);
-$kategoriList = getKategoriList($pdo);
 
-$values = [
-    'nama_produk' => '',
-    'id_kategori' => '',
-    'deskripsi' => '',
-    'harga_jual' => '',
-    'stok' => '0'
-];
-
-$errors = [];
-$formAction = 'produk-tambah.php';
-$submitLabel = 'Simpan Produk';
 $totalPages = max(1, (int) ceil($total / ADMIN_PER_PAGE));
 $page = min(positiveInt($_GET['halaman'] ?? null) ?? 1, $totalPages);
 $produkList = getProdukPage($pdo, ADMIN_PER_PAGE, ($page - 1) * ADMIN_PER_PAGE);

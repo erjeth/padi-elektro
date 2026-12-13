@@ -19,6 +19,7 @@
 
     var konfigurasi = window.PADI_CONFIG || {};
     var urlApi = (konfigurasi.api || 'api/').replace(/\/?$/, '/');
+    var wadahPaginasi = document.getElementById('pagination');
     var kotakSemua = document.getElementById('kategori-semua');
     var kotakKategori = Array.prototype.slice.call(form.querySelectorAll('input[name="kategori"]'))
         .filter(function (kotak) { return kotak !== kotakSemua; });
@@ -218,8 +219,8 @@
         tombol.type = 'button';
         tombol.addEventListener('click', function () {
             document.dispatchEvent(new CustomEvent('padi:lihat-detail', { detail: { id: produk.id_produk } }));
-            if (typeof window.detail === 'function') {
-                window.detail(produk.id_produk);
+            if (typeof window.lihatDetail === 'function') {
+                window.lihatDetail(produk.id_produk);
             }
         });
         kartu.appendChild(tombol);
@@ -230,25 +231,34 @@
         if (info.total_halaman <= 1) {
             return null;
         }
-        var nav = buatElemen('nav', 'paginasi');
+        var nav = buatElemen('div', 'pagination');
+        nav.setAttribute('role', 'navigation');
         nav.setAttribute('aria-label', 'Halaman produk');
 
-        function tombol(label, nomor, nonaktif, aktif) {
-            var el = buatElemen('button', aktif ? 'aktif' : '', label);
+        function tombol(isi, nomor, nonaktif, aktif, label) {
+            var el = buatElemen('button', aktif ? 'aktif' : '');
+            if (typeof isi === 'string' && isi.indexOf('assets/') === 0) {
+                var ikon = document.createElement('img');
+                ikon.src = isi;
+                ikon.alt = label;
+                el.appendChild(ikon);
+            } else {
+                el.textContent = isi;
+            }
             el.type = 'button';
             el.disabled = nonaktif;
             el.dataset.halaman = String(nomor);
             nav.appendChild(el);
         }
 
-        tombol('Sebelumnya', info.halaman - 1, info.halaman <= 1, false);
+        tombol('assets/icon/previous.png', info.halaman - 1, info.halaman <= 1, false, 'Sebelumnya');
         var awal = Math.max(1, info.halaman - 2);
         var akhir = Math.min(info.total_halaman, awal + 4);
         awal = Math.max(1, akhir - 4);
         for (var n = awal; n <= akhir; n++) {
-            tombol(String(n), n, false, n === info.halaman);
+            tombol(String(n), n, false, n === info.halaman, '');
         }
-        tombol('Berikutnya', info.halaman + 1, info.halaman >= info.total_halaman, false);
+        tombol('assets/icon/next.png', info.halaman + 1, info.halaman >= info.total_halaman, false, 'Berikutnya');
         return nav;
     }
 
@@ -271,7 +281,12 @@
             });
         }
         var nav = gambarPaginasi(info);
-        if (nav) {
+        if (wadahPaginasi) {
+            wadahPaginasi.replaceChildren();
+            if (nav) {
+                wadahPaginasi.appendChild(nav);
+            }
+        } else if (nav) {
             isi.push(nav);
         }
         daftar.replaceChildren.apply(daftar, isi);
@@ -342,21 +357,27 @@
         }, 0);
     });
 
-    daftar.addEventListener('click', function (event) {
-        var tombol = event.target.closest('.paginasi button[data-halaman]');
+    function klikPaginasi(event) {
+        var tombol = event.target.closest('.pagination button[data-halaman]');
         if (!tombol || tombol.disabled) {
             return;
         }
         halaman = parseInt(tombol.dataset.halaman, 10);
         muat();
         daftar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    }
+
+    daftar.addEventListener('click', klikPaginasi);
+    if (wadahPaginasi) {
+        wadahPaginasi.addEventListener('click', klikPaginasi);
+    }
 
     function muatUnggulan() {
         var wadah = document.getElementById('produk-unggulan');
         if (!wadah) {
             return;
         }
+        wadah.replaceChildren();
         fetch(urlApi + 'produk-list.php?urut=terbaru&per_halaman=5', { headers: { 'Accept': 'application/json' } })
             .then(function (respons) { return respons.json(); })
             .then(function (json) {
@@ -367,10 +388,49 @@
             .catch(function () {});
     }
 
+    function muatDetail(id) {
+        return fetch(urlApi + 'produk-detail.php?id=' + encodeURIComponent(id), { headers: { 'Accept': 'application/json' } })
+            .then(function (respons) { return respons.json(); })
+            .then(function (json) {
+                if (!json || !json.sukses) {
+                    return null;
+                }
+                var produk = json.data.produk;
+                return {
+                    id: produk.id_produk,
+                    nama: produk.nama_produk,
+                    kategori: produk.nama_kategori,
+                    harga: produk.harga_jual,
+                    stok: produk.stok,
+                    deskripsi: produk.deskripsi,
+                    gambar: [produk.gambar_url || GAMBAR_KOSONG],
+                    spesifikasi: []
+                };
+            })
+            .catch(function () { return null; });
+    }
+
+    var lihatDetailAsli = window.lihatDetail;
+    if (typeof lihatDetailAsli === 'function' && typeof dataProduk !== 'undefined') {
+        window.lihatDetail = function (id) {
+            muatDetail(id).then(function (produk) {
+                dataProduk.length = 0;
+                if (produk) {
+                    dataProduk.push(produk);
+                }
+                lihatDetailAsli(id);
+            });
+        };
+    }
+
+    if (typeof window.cariProduk === 'function') {
+        window.cariProduk = function () {};
+    }
+
     var halamanAsli = window.halaman;
     if (typeof halamanAsli === 'function') {
-        window.halaman = function (id, kategori) {
-            halamanAsli(id);
+        window.halaman = function (id, kategori, tanpaRiwayat) {
+            halamanAsli(id, null, tanpaRiwayat);
             if (id === 'katalog' && kategori) {
                 var nama = normalisasi(kategori);
                 kotakKategori.forEach(function (kotak) {
@@ -384,6 +444,11 @@
         };
     }
 
+    daftar.replaceChildren(pesan);
     muat();
     muatUnggulan();
+
+    if (/^#detail-\d+$/.test(location.hash) && typeof window.lihatDetail === 'function') {
+        window.lihatDetail(Number(location.hash.slice(8)));
+    }
 })();

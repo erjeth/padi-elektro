@@ -33,6 +33,7 @@ set_exception_handler(function (Throwable $error) {
 
     if (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/api/') !== false) {
         header('Content-Type: application/json; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
         echo json_encode($response);
     } else {
         header('Content-Type: text/html; charset=utf-8');

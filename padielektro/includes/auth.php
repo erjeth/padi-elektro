@@ -34,6 +34,7 @@ function startAdminSession(): void
     session_start();
 
     header('X-Frame-Options: DENY');
+    header('X-Content-Type-Options: nosniff');
     header('Cache-Control: no-store');
 }
 

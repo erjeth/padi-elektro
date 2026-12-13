@@ -5,7 +5,7 @@ Untuk Reza dan Selly. Dokumen ini mengikuti markup `designUI/PadiElektroUI/index
 ## Pemasangan
 
 1. Isi folder `designUI/PadiElektroUI/` disalin ke akar proyek (sejajar dengan `api/`, `admin/`, `includes/`). Folder `assets/` digabung dengan `assets/` milik back-end.
-2. Terapkan `docs/frontend-integration.patch`. Isinya dua baris di `index.html`:
+2. Terapkan `docs/frontend-integration.patch` (dari akar repositori: `git apply docs/frontend-integration.patch`, atau tambahkan dua baris secara manual). Isinya dua baris di `index.html`:
    - `<link rel="stylesheet" href="assets/css/pencarian.css">` setelah `style.css`
    - `<script src="assets/js/pencarian.js"></script>` setelah `script.js`
 3. Pastikan nama kategori di database sama dengan label di filter (lihat bagian Kategori).
@@ -47,7 +47,7 @@ Filter mengirim nama, API memakai id. Skrip mengambil `api/kategori-list.php` se
 
 ### GET api/produk-list.php
 
-Tanpa login, hanya GET (metode lain mendapat 405).
+Tanpa login, hanya GET dan HEAD (metode lain mendapat 405).
 
 | Parameter | Aturan |
 |---|---|
@@ -96,6 +96,29 @@ Respons sukses (HTTP 200):
 ```json
 { "sukses": true, "data": { "kategori": [ { "id_kategori": 1, "nama_kategori": "Komponen Elektronika", "jumlah_produk": 2 } ] } }
 ```
+
+### GET api/produk-detail.php
+
+Dipakai halaman detail produk. Tanpa login, GET dan HEAD saja.
+
+| Parameter | Aturan |
+|---|---|
+| `id` | Bilangan bulat positif. Wajib |
+
+- Sukses (HTTP 200): `{ "sukses": true, "data": { "produk": { ... } } }` dengan bidang yang sama seperti `produk-list.php` ditambah `deskripsi` lengkap (tanpa `deskripsi_ringkas`).
+- Id salah bentuk atau tidak ada: HTTP 400 `Id produk tidak valid.`
+- Id tidak ditemukan: HTTP 404 `Produk tidak ditemukan.`
+- Metode lain: HTTP 405 dengan `Allow: GET, HEAD`.
+
+Cara `pencarian.js` menyambungkannya ke `script.js` tanpa mengubah berkas itu:
+
+- `lihatDetail(id)` dibungkus. Pembungkus memanggil endpoint ini, mengisi `dataProduk` dengan satu produk dari database (`gambar` berisi satu alamat, `spesifikasi` kosong), lalu memanggil `lihatDetail` asli. Karena `spesifikasi` kosong, bagian Spesifikasi dan panah slider disembunyikan oleh `script.js` sendiri.
+- Tautan langsung `index.html#detail-N` dan tombol Back ikut bekerja karena `script.js` memanggil `lihatDetail` lewat nama global.
+- `cariProduk` milik `script.js` (penyaring data contoh) diganti fungsi kosong; seluruh pencarian dilakukan server.
+- `halaman(id, kategori, tanpaRiwayat)` dibungkus dengan tiga argumen; argumen ketiga diteruskan agar riwayat browser tidak dobel.
+- Paginasi digambar ke `#pagination` dengan kelas `.pagination` dan ikon `previous.png` dan `next.png` milik Selly.
+
+`data.js` tetap harus dimuat karena `script.js` membaca konstanta `produk` darinya. Isinya hanya tampil sekejap sebelum respons API; `pencarian.js` mengosongkan daftar produk dan produk unggulan lebih dulu agar kartu contoh tidak menggantikan data asli bila API gagal.
 
 ### Foto
 

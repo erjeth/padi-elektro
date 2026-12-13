@@ -14,7 +14,10 @@ function cleanString($value): string
         return '';
     }
 
-    return trim($value);
+    $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $value);
+    $value = preg_replace('/^[\s\p{Z}\x{200B}-\x{200D}\x{FEFF}]+|[\s\p{Z}\x{200B}-\x{200D}\x{FEFF}]+$/u', '', $value);
+
+    return $value ?? '';
 }
 
 function positiveInt($value): ?int

@@ -23,39 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = validateProdukInput($pdo, $_POST);
         $values = $result['values'];
         $errors = $result['errors'];
-        $namaSpesifikasi = $_POST['nama_spesifikasi'] ?? [];
-        $nilaiSpesifikasi = $_POST['nilai_spesifikasi'] ?? [];
-        $spesifikasi = [];
 
-        if (!is_array($namaSpesifikasi) || !is_array($nilaiSpesifikasi)) {
-            $errors['form'] = 'Format spesifikasi tidak valid.';
-        } else {
-            $jumlah = max(count($namaSpesifikasi), count($nilaiSpesifikasi));
-
-            for ($i = 0; $i < $jumlah; $i++) {
-                $nama = trim((string) ($namaSpesifikasi[$i] ?? ''));
-                $nilai = trim((string) ($nilaiSpesifikasi[$i] ?? ''));
-
-                if ($nama === '' && $nilai === '') {
-                    continue;
-                }
-
-                if ($nama === '' || $nilai === '') {
-                    $errors['form'] = 'Nama dan nilai spesifikasi harus diisi berpasangan.';
-                    break;
-                }
-
-                if (strlen($nama) > 100 || strlen($nilai) > 255) {
-                    $errors['form'] = 'Nama atau nilai spesifikasi terlalu panjang.';
-                    break;
-                }
-
-                $spesifikasi[] = [
-                    'nama' => $nama,
-                    'nilai' => $nilai,
-                ];
-            }
-        }
         $file = $_FILES['gambar'] ?? null;
         $ekstensi = null;
 
@@ -79,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (empty($errors)) {
             try {
-                createProduk($pdo, $values, $spesifikasi);
+                createProduk($pdo, $values);
             } catch (Throwable $exception) {
                 hapusFileGambar($values['gambar']);
                 throw $exception;

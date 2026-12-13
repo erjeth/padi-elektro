@@ -39,14 +39,19 @@ $cek = [
     ['Folder uploads/produk', $folder === false ? 'tidak ditemukan' : $folder, $folder !== false && is_dir($folder)],
     ['Folder dapat ditulis', $folder !== false && is_writable($folder) ? 'ya' : 'TIDAK', $folder !== false && is_writable($folder)],
     ['Berkas .htaccess di uploads/produk', is_file(DIR_GAMBAR_PRODUK . '.htaccess') ? 'ada' : 'TIDAK ADA', is_file(DIR_GAMBAR_PRODUK . '.htaccess')],
-    ['Versi PHP', PHP_VERSION, true],
+    ['Versi PHP', PHP_VERSION, version_compare(PHP_VERSION, '7.4.0', '>=')],
+    ['Ekstensi pdo_mysql', extension_loaded('pdo_mysql') ? 'ada' : 'TIDAK ADA', extension_loaded('pdo_mysql')],
+    ['Ekstensi mbstring', extension_loaded('mbstring') ? 'ada' : 'TIDAK ADA', extension_loaded('mbstring')],
+    ['Ekstensi ctype', extension_loaded('ctype') ? 'ada' : 'TIDAK ADA', extension_loaded('ctype')],
+    ['APP_ENV', APP_ENV, APP_ENV === 'production'],
+    ['Koneksi dikenali sebagai HTTPS', isHttpsRequest() ? 'ya' : 'tidak', isHttpsRequest()],
 ];
 
-$pageTitle = 'Cek Unggahan';
+$pageTitle = 'Cek Server';
 $activeNav = '';
 require __DIR__ . '/partials/header.php';
 ?>
-<h1 class="h4 mb-3">Cek pengaturan unggahan</h1>
+<h1 class="h4 mb-3">Cek pengaturan server</h1>
 <p class="text-muted">Batas aplikasi: <?= e(MAX_UKURAN_GAMBAR / 1048576) ?> MB per gambar, JPG, PNG, atau WebP.</p>
 <table class="table table-bordered table-sm bg-white">
     <tbody>
