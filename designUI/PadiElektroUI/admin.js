@@ -1,12 +1,15 @@
 
+const API = {
+    produk: "../../padielektro/api/produk-list.php",
+    kategori: "../../padielektro/api/kategori-list.php"
+};
+
 const tabel = document.getElementById("tabel");
 const cari = document.getElementById("cari");
 const kategori = document.getElementById("kategori");
 const urutan = document.getElementById("urutan");
-
-const loginPage = document.getElementById("loginPage");
-const adminApp = document.getElementById("adminApp");
-const formLogin = document.getElementById("formLogin");
+const pagination = document.getElementById("pagination");
+const jumlah = document.getElementById("jumlah");
 
 const modalProduk = document.getElementById("modalProduk");
 const modalHapus = document.getElementById("modalHapus");
@@ -16,164 +19,238 @@ const inputGambar = document.getElementById("gambarProduk");
 const previewGambar = document.getElementById("previewGambar");
 const teksUpload = document.getElementById("teksUpload");
 
-let daftarProduk = JSON.parse(localStorage.getItem("padiElektroProduk")) ||
-    JSON.parse(JSON.stringify(produk));
-
-let idEdit = null;
-let idHapus = null;
-let gambarBaru = "";
+let daftarProduk = [];
 let halaman = 1;
-const batasProduk = 6;
+let totalHalaman = 1;
+let idHapus = null;
+let timerCari;
 
-function simpanData() {
-    try {
-        localStorage.setItem("padiElektroProduk", JSON.stringify(daftarProduk));
-        return true;
-    } catch (error) {
-        tampilkanToast("Penyimpanan penuh. Kurangi ukuran gambar.");
-        return false;
-    }
-}
+
+// FORMAT DAN NOTIFIKASI
 
 function rupiah(angka) {
-    return "Rp" + Number(angka).toLocaleString("id-ID");
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
 }
 
-function aman(teks) {
-    return String(teks ?? "").replace(/[&<>"']/g, karakter => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[karakter]);
-}
-
-function gambar(item) {
-    return item.gambar && item.gambar.length
-        ? item.gambar[0]
-        : "assets/image/komponen.JPG";
-}
-
-function tampilkan() {
-    let data = [...daftarProduk];
-
-    data = data.filter(item =>
-        item.nama.toLowerCase().includes(cari.value.toLowerCase()) &&
-        (kategori.value === "" || item.kategori === kategori.value)
-    );
-
-    if (urutan.value === "termurah") {
-        data.sort((a, b) => a.harga - b.harga);
-    }
-
-    if (urutan.value === "termahal") {
-        data.sort((a, b) => b.harga - a.harga);
-    }
-
-    const totalHalaman = Math.max(1, Math.ceil(data.length / batasProduk));
-
-    halaman = Math.min(halaman, totalHalaman);
-
-    const awal = (halaman - 1) * batasProduk;
-    const dataHalaman = data.slice(awal, awal + batasProduk);
-
-    tabel.innerHTML = "";
-
-    if (dataHalaman.length === 0) {
-        tabel.innerHTML = `
-            <tr>
-                <td colspan="6" class="kosong">Produk tidak ditemukan.</td>
-            </tr>
-        `;
-    }
-
-    dataHalaman.forEach(item => {
-        tabel.innerHTML += `
-            <tr>
-                <td>
-                    <img src="${aman(gambar(item))}"
-                    alt="${aman(item.nama)}"
-                    onerror="this.style.display='none'">
-                </td>
-                <td>${aman(item.nama)}</td>
-                <td>${aman(item.kategori)}</td>
-                <td>${rupiah(item.harga)}</td>
-                <td>${item.stok}</td>
-                <td>
-                    <button class="edit" data-action="edit" data-id="${item.id}">✎</button>
-                    <button class="hapus" data-action="hapus" data-id="${item.id}">♜</button>
-                </td>
-            </tr>
-        `;
-    });
-
-    document.getElementById("jumlah").textContent =
-        `Menampilkan ${data.length === 0 ? 0 : awal + 1}-${Math.min(awal + batasProduk, data.length)} dari ${data.length} produk`;
-
-    tampilkanPagination(totalHalaman);
-}
-
-function tampilkanPagination(total) {
-    const pagination = document.getElementById("pagination");
-
-    pagination.innerHTML = "";
-
-    const sebelumnya = document.createElement("button");
-    sebelumnya.textContent = "‹";
-    sebelumnya.disabled = halaman === 1;
-
-    sebelumnya.onclick = () => {
-        halaman--;
-        tampilkan();
-    };
-
-    pagination.appendChild(sebelumnya);
-
-    for (let i = 1; i <= total; i++) {
-        const tombol = document.createElement("button");
-        tombol.textContent = i;
-
-        if (i === halaman) {
-            tombol.classList.add("aktif");
-        }
-
-        tombol.onclick = () => {
-            halaman = i;
-            tampilkan();
-        };
-
-        pagination.appendChild(tombol);
-    }
-
-    const berikutnya = document.createElement("button");
-    berikutnya.textContent = "›";
-    berikutnya.disabled = halaman === total;
-
-    berikutnya.onclick = () => {
-        halaman++;
-        tampilkan();
-    };
-
-    pagination.appendChild(berikutnya);
-}
-
-function tampilkanToast(pesan) {
+function notifikasi(pesan) {
     const toast = document.getElementById("toast");
 
     toast.textContent = pesan;
     toast.classList.add("aktif");
 
-    setTimeout(() => {
-        toast.classList.remove("aktif");
-    }, 2500);
+    setTimeout(() => toast.classList.remove("aktif"), 2500);
 }
 
-function bukaTambah() {
-    idEdit = null;
-    gambarBaru = "";
+// AMBIL DATA API
 
+async function ambilData(url) {
+    const response = await fetch(url);
+    const hasil = await response.json();
+
+    if (!response.ok || !hasil.sukses) {
+        throw new Error(hasil.pesan || "Gagal mengambil data.");
+    }
+
+    return hasil.data;
+}
+
+// KATEGORI
+
+async function tampilkanKategori() {
+    try {
+        const data = await ambilData(API.kategori);
+
+        [kategori, document.getElementById("kategoriProduk")]
+            .forEach((select, index) => {
+                const pilihanAwal = index === 0
+                    ? "Semua Kategori"
+                    : "Pilih Kategori";
+
+                select.replaceChildren();
+
+                const awal = document.createElement("option");
+                awal.value = "";
+                awal.textContent = pilihanAwal;
+                select.appendChild(awal);
+
+                data.kategori.forEach(item => {
+                    const option = document.createElement("option");
+                    option.value = item.id_kategori;
+                    option.textContent = item.nama_kategori;
+                    select.appendChild(option);
+                });
+            });
+
+    } catch (error) {
+        notifikasi(error.message);
+    }
+}
+
+// PRODUK
+
+async function tampilkanProduk() {
+    const parameter = new URLSearchParams({
+        halaman,
+        per_halaman: 6,
+        urut: {
+            terbaru: "terbaru",
+            termurah: "harga_asc",
+            termahal: "harga_desc"
+        }[urutan.value] || "terbaru"
+    });
+
+    if (cari.value.trim()) {
+        parameter.set("q", cari.value.trim());
+    }
+
+    if (kategori.value) {
+        parameter.append("kategori[]", kategori.value);
+    }
+
+    tabel.replaceChildren();
+
+    try {
+        const data = await ambilData(
+            `${API.produk}?${parameter}`
+        );
+
+        daftarProduk = data.produk;
+        halaman = data.paginasi.halaman;
+        totalHalaman = data.paginasi.total_halaman;
+
+        daftarProduk.forEach(item => {
+            const baris = document.createElement("tr");
+
+            const gambar = document.createElement("img");
+            gambar.src = item.gambar_url || "assets/image/komponen.JPG";
+            gambar.alt = item.nama_produk;
+
+            const kolomGambar = document.createElement("td");
+            kolomGambar.appendChild(gambar);
+
+            const kolomNama = document.createElement("td");
+            kolomNama.textContent = item.nama_produk;
+
+            const kolomKategori = document.createElement("td");
+            kolomKategori.textContent = item.nama_kategori;
+
+            const kolomHarga = document.createElement("td");
+            kolomHarga.textContent = rupiah(item.harga_jual);
+
+            const kolomStok = document.createElement("td");
+            kolomStok.textContent = item.stok;
+
+            const kolomAksi = document.createElement("td");
+
+            const edit = document.createElement("button");
+            edit.textContent = "✎";
+            edit.className = "edit";
+            edit.addEventListener("click", () => editProduk(item));
+
+            const hapus = document.createElement("button");
+            hapus.textContent = "Hapus";
+            hapus.className = "hapus";
+            hapus.addEventListener("click", () => {
+                idHapus = item.id_produk;
+                modalHapus.classList.add("aktif");
+            });
+
+            kolomAksi.append(edit, hapus);
+
+            baris.append(
+                kolomGambar,
+                kolomNama,
+                kolomKategori,
+                kolomHarga,
+                kolomStok,
+                kolomAksi
+            );
+
+            tabel.appendChild(baris);
+        });
+
+        if (daftarProduk.length === 0) {
+            const baris = document.createElement("tr");
+            const kolom = document.createElement("td");
+
+            kolom.colSpan = 6;
+            kolom.className = "kosong";
+            kolom.textContent = "Produk tidak ditemukan.";
+
+            baris.appendChild(kolom);
+            tabel.appendChild(baris);
+        }
+
+        const total = data.paginasi.total;
+        const awal = total ? (halaman - 1) * 6 + 1 : 0;
+        const akhir = Math.min(halaman * 6, total);
+
+        jumlah.textContent =
+            `Menampilkan ${awal}-${akhir} dari ${total} produk`;
+
+        tampilkanPagination();
+
+    } catch (error) {
+        const baris = document.createElement("tr");
+        const kolom = document.createElement("td");
+
+        kolom.colSpan = 6;
+        kolom.className = "kosong";
+        kolom.textContent = error.message;
+
+        baris.appendChild(kolom);
+        tabel.appendChild(baris);
+
+        jumlah.textContent = "Gagal memuat produk.";
+        pagination.replaceChildren();
+    }
+}
+
+// PAGINATION
+
+function tampilkanPagination() {
+    pagination.replaceChildren();
+
+    if (totalHalaman <= 1) return;
+
+    for (let i = 1; i <= totalHalaman; i++) {
+        const tombol = document.createElement("button");
+
+        tombol.textContent = i;
+
+        if (i === halaman) tombol.classList.add("aktif");
+
+        tombol.addEventListener("click", () => {
+            halaman = i;
+            tampilkanProduk();
+        });
+
+        pagination.appendChild(tombol);
+    }
+}
+
+// MODAL PRODUK
+
+function editProduk(item) {
+    document.getElementById("namaProduk").value = item.nama_produk;
+    document.getElementById("kategoriProduk").value = item.id_kategori;
+    document.getElementById("hargaProduk").value = item.harga_jual;
+    document.getElementById("stokProduk").value = item.stok;
+
+    previewGambar.src = item.gambar_url || "assets/image/komponen.JPG";
+    previewGambar.classList.add("ada");
+
+    teksUpload.textContent = "Ganti gambar produk";
+    document.getElementById("judulModal").textContent = "Edit Produk";
+
+    modalProduk.classList.add("aktif");
+
+    notifikasi("Edit belum terhubung ke API.");
+}
+
+document.getElementById("tombolTambah").addEventListener("click", () => {
     formProduk.reset();
+
     previewGambar.src = "";
     previewGambar.classList.remove("ada");
 
@@ -181,197 +258,81 @@ function bukaTambah() {
     document.getElementById("judulModal").textContent = "Tambah Produk";
 
     modalProduk.classList.add("aktif");
-}
-
-function bukaEdit(id) {
-    const item = daftarProduk.find(produk => produk.id === id);
-
-    if (!item) return;
-
-    idEdit = id;
-    gambarBaru = "";
-
-    document.getElementById("namaProduk").value = item.nama;
-    document.getElementById("kategoriProduk").value = item.kategori;
-    document.getElementById("hargaProduk").value = item.harga;
-    document.getElementById("stokProduk").value = item.stok;
-
-    previewGambar.src = gambar(item);
-    previewGambar.classList.add("ada");
-
-    teksUpload.textContent = "Ganti gambar produk";
-    document.getElementById("judulModal").textContent = "Edit Produk";
-
-    modalProduk.classList.add("aktif");
-}
-
-function bukaHapus(id) {
-    idHapus = id;
-    modalHapus.classList.add("aktif");
-}
-
-function tutupModal(id) {
-    document.getElementById(id).classList.remove("aktif");
-}
-
-document.getElementById("tombolTambah").addEventListener("click", bukaTambah);
-
-tabel.addEventListener("click", event => {
-    const tombol = event.target.closest("button[data-action]");
-
-    if (!tombol) return;
-
-    const id = Number(tombol.dataset.id);
-
-    if (tombol.dataset.action === "edit") {
-        bukaEdit(id);
-    }
-
-    if (tombol.dataset.action === "hapus") {
-        bukaHapus(id);
-    }
 });
 
-document.querySelectorAll("[data-close]").forEach(tombol => {
-    tombol.addEventListener("click", () => {
-        tutupModal(tombol.dataset.close);
-    });
-});
-
-[modalProduk, modalHapus].forEach(modal => {
-    modal.addEventListener("click", event => {
-        if (event.target === modal) {
-            modal.classList.remove("aktif");
-        }
-    });
-});
+// GAMBAR
 
 inputGambar.addEventListener("change", () => {
     const file = inputGambar.files[0];
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-        tampilkanToast("File harus berupa gambar.");
-        inputGambar.value = "";
-        return;
-    }
+    const pembaca = new FileReader();
 
-    if (file.size > 1024 * 1024) {
-        tampilkanToast("Ukuran gambar maksimal 1 MB.");
-        inputGambar.value = "";
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = event => {
-        gambarBaru = event.target.result;
-        previewGambar.src = gambarBaru;
+    pembaca.onload = () => {
+        previewGambar.src = pembaca.result;
         previewGambar.classList.add("ada");
         teksUpload.textContent = file.name;
     };
 
-    reader.readAsDataURL(file);
+    pembaca.readAsDataURL(file);
 });
 
-formProduk.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const nama = document.getElementById("namaProduk").value.trim();
-    const kategoriBaru = document.getElementById("kategoriProduk").value;
-    const harga = Number(document.getElementById("hargaProduk").value);
-    const stok = Number(document.getElementById("stokProduk").value);
-
-    if (!nama || !kategoriBaru || harga < 0 || stok < 0) {
-        tampilkanToast("Periksa kembali data produk.");
-        return;
-    }
-
-    if (idEdit !== null) {
-        const index = daftarProduk.findIndex(item => item.id === idEdit);
-
-        daftarProduk[index] = {
-            ...daftarProduk[index],
-            nama,
-            kategori: kategoriBaru,
-            harga,
-            stok,
-            gambar: gambarBaru
-                ? [gambarBaru]
-                : daftarProduk[index].gambar
-        };
-    } else {
-        daftarProduk.unshift({
-            id: Date.now(),
-            nama,
-            kategori: kategoriBaru,
-            harga,
-            stok,
-            unggulan: false,
-            deskripsi: "",
-            gambar: gambarBaru
-                ? [gambarBaru]
-                : ["assets/image/komponen.JPG"],
-            spesifikasi: []
-        });
-    }
-
-    if (!simpanData()) return;
-
-    tutupModal("modalProduk");
-    halaman = 1;
-    tampilkan();
-
-    tampilkanToast(idEdit === null
-        ? "Produk berhasil ditambahkan."
-        : "Produk berhasil diperbarui."
-    );
-
-    idEdit = null;
-    gambarBaru = "";
-});
-
-document.getElementById("konfirmasiHapus").addEventListener("click", () => {
-    daftarProduk = daftarProduk.filter(item => item.id !== idHapus);
-
-    if (!simpanData()) return;
-
-    tutupModal("modalHapus");
-    tampilkan();
-    tampilkanToast("Produk berhasil dihapus.");
-
-    idHapus = null;
-});
+// TOMBOL DAN FILTER
 
 cari.addEventListener("input", () => {
-    halaman = 1;
-    tampilkan();
+    clearTimeout(timerCari);
+
+    timerCari = setTimeout(() => {
+        halaman = 1;
+        tampilkanProduk();
+    }, 350);
 });
 
 kategori.addEventListener("change", () => {
     halaman = 1;
-    tampilkan();
+    tampilkanProduk();
 });
 
 urutan.addEventListener("change", () => {
     halaman = 1;
-    tampilkan();
+    tampilkanProduk();
 });
 
-formLogin.addEventListener("submit", event => {
+document.querySelectorAll("[data-close]").forEach(tombol => {
+    tombol.addEventListener("click", () => {
+        document.getElementById(tombol.dataset.close)
+            .classList.remove("aktif");
+    });
+});
+
+formProduk.addEventListener("submit", event => {
     event.preventDefault();
+    notifikasi("Simpan produk belum terhubung ke API.");
+});
 
-    loginPage.style.display = "none";
-    adminApp.style.display = "block";
+document.getElementById("konfirmasiHapus").addEventListener("click", () => {
+    if (idHapus === null) return;
 
-    tampilkan();
+    notifikasi("Hapus produk belum terhubung ke API.");
+    modalHapus.classList.remove("aktif");
+    idHapus = null;
+});
+
+document.getElementById("formLogin").addEventListener("submit", event => {
+    event.preventDefault();
+    notifikasi("Login belum terhubung ke backend.");
 });
 
 document.getElementById("logout").addEventListener("click", () => {
-    adminApp.style.display = "none";
-    loginPage.style.display = "flex";
-    formLogin.reset();
+    notifikasi("Logout belum terhubung ke backend.");
 });
 
-tampilkan();
+
+// MULAI
+async function mulai() {
+    await tampilkanKategori();
+    await tampilkanProduk();
+}
+
+mulai();

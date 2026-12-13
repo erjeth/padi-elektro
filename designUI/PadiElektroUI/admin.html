@@ -1,84 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Padi Elektro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-<section class="login-page" id="loginPage">
-    <div class="login-card">
-        <div class="login-logo">
-            <img src="assets/image/logo.png" alt="Padi Elektro">
-        </div>
-
-        <h2>Padi Elektro</h2>
-        <p class="login-subtitle">Admin Management System</p>
+<!-- LOGIN -->
+<section id="loginPage" class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="card p-4 shadow-sm" style="width: 100%; max-width: 400px;">
+        <img src="assets/image/logo.png" alt="Padi Elektro" class="logo-login mx-auto mb-3">
+        <h4 class="text-navy text-center">Padi Elektro</h4>
+        <p class="text-secondary text-center small">Admin Management System</p>
 
         <form id="formLogin">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Masukkan username" required>
-            </div>
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-control mb-3" required>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Masukkan password" required>
-            </div>
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-control mb-3" required>
 
-            <button type="submit" class="btn-login">Masuk</button>
+            <button class="btn btn-navy w-100">Masuk</button>
         </form>
-
-        <p class="login-footer">Padi Elektro © 2026</p>
     </div>
 </section>
 
-<div id="adminApp" style="display: none;">
+<!-- DASHBOARD -->
+<div id="adminApp" style="display:none;">
 
-    <header>
-        <div class="logo">
-            <img src="assets/image/logo.png" alt="Logo Padi Elektro">
-            <h2>Padi Elektro</h2>
-        </div>
-
-        <div class="header-kanan">
-            <h2>Dashboard Admin</h2>
-            <button id="logout">Keluar</button>
-        </div>
+    <header class="bg-navy text-white p-3 d-flex justify-content-between align-items-center">
+        <img src="assets/image/logo.png" alt="Padi Elektro" class="logo-admin">
+        <button id="logout" class="btn btn-outline-light btn-sm">Keluar</button>
     </header>
 
-    <main>
-        <section class="manajemen">
-            <div class="judul">
-                <h3>▤ Manajemen Produk</h3>
-                <button id="tombolTambah" class="btn-tambah">+ Tambah Produk</button>
+    <main class="container py-4">
+        <section class="card p-3 p-md-4">
+
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
+                <h4 class="text-navy mb-0">Manajemen Produk</h4>
+                <button id="tombolTambah" class="btn btn-navy">
+                    <img src="assets/icon/plus.png" class="icon-admin" alt=""> Tambah
+                </button>
             </div>
 
-            <div class="filter">
-                <input type="text" id="cari" placeholder="Cari produk...">
-
-                <select id="kategori">
-                    <option value="">Semua Kategori</option>
-                    <option>Komponen Elektronika</option>
-                    <option>Power Supply</option>
-                    <option>Saklar & Konektor</option>
-                    <option>Kabel & Aksesori</option>
-                    <option>PCB & Modul</option>
-                    <option>Peralatan Servis</option>
-                </select>
-
-                <select id="urutan">
-                    <option value="terbaru">Urutkan: Terbaru</option>
-                    <option value="termurah">Harga Terendah</option>
-                    <option value="termahal">Harga Tertinggi</option>
-                </select>
+            <div class="row g-2 mb-3">
+                <div class="col-md">
+                    <input type="text" id="cari" class="form-control" placeholder="Cari produk...">
+                </div>
+                <div class="col-md-3">
+                    <select id="kategori" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        <option>Komponen Elektronika</option>
+                        <option>Power Supply</option>
+                        <option>Saklar & Konektor</option>
+                        <option>Kabel & Aksesori</option>
+                        <option>PCB & Modul</option>
+                        <option>Peralatan Servis</option>
+                        <option>Lainnya</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select id="urutan" class="form-select">
+                        <option value="terbaru">Terbaru</option>
+                        <option value="termurah">Harga Terendah</option>
+                        <option value="termahal">Harga Tertinggi</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="table-wrapper">
-                <table>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>Gambar</th>
@@ -93,91 +89,103 @@
                 </table>
             </div>
 
-            <div class="bawah">
-                <strong id="jumlah"></strong>
-                <div class="pagination" id="pagination"></div>
+            <div class="d-flex justify-content-between align-items-center">
+                <small id="jumlah"></small>
+                <div id="pagination" class="d-flex gap-2"></div>
             </div>
+
         </section>
     </main>
 
-    <div class="overlay" id="modalProduk">
-        <div class="modal">
-            <div class="modal-header">
-                <div>
-                    <h3 id="judulModal">Tambah Produk</h3>
-                    <p>Lengkapi informasi produk di bawah ini.</p>
-                </div>
-                <button class="tutup" data-close="modalProduk">&times;</button>
+    <!-- MODAL PRODUK -->
+    <div class="modal fade" id="modalProduk" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <form id="formProduk">
+                    <div class="modal-header">
+                        <h5 id="judulModal" class="modal-title">Tambah Produk</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label">Nama Produk</label>
+                        <input type="text" id="namaProduk" class="form-control mb-3" required>
+
+                        <label class="form-label">Kategori</label>
+                        <select id="kategoriProduk" class="form-select mb-3" required>
+                            <option value="">Pilih kategori</option>
+                            <option>Komponen Elektronika</option>
+                            <option>Power Supply</option>
+                            <option>Saklar & Konektor</option>
+                            <option>Kabel & Aksesori</option>
+                            <option>PCB & Modul</option>
+                            <option>Peralatan Servis</option>
+                            <option>Lainnya</option>
+                        </select>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <label class="form-label">Harga (Rp)</label>
+                                <input type="number" id="hargaProduk" class="form-control mb-3" min="0" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Stok</label>
+                                <input type="number" id="stokProduk" class="form-control mb-3" min="0" required>
+                            </div>
+                        </div>
+
+                        <label class="form-label">Deskripsi</label>
+                        <textarea id="deskripsiProduk" class="form-control mb-3" rows="3" required></textarea>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label mb-0">Spesifikasi</label>
+                            <button type="button" id="tambahSpesifikasi" class="btn btn-outline-primary btn-sm">+ Tambah</button>
+                        </div>
+
+                        <div id="daftarSpesifikasi">
+                            <div class="spec-row">
+                                <input type="text" class="form-control spec-nama" placeholder="Nama">
+                                <input type="text" class="form-control spec-value" placeholder="Value">
+                                <button type="button" class="btn btn-outline-danger btn-hapus-spec">×</button>
+                            </div>
+                        </div>
+
+                        <label class="form-label mt-3">Gambar Produk</label>
+                        <input type="file" id="gambarProduk" class="form-control" accept=".jpg,.jpeg,.png,.jfif">
+
+                        <img id="previewGambar" class="preview-gambar mt-2" alt="Preview">
+                        <small id="teksUpload" class="text-secondary">Pilih gambar produk</small>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-navy">Simpan</button>
+                    </div>
+                </form>
+
             </div>
-
-            <form id="formProduk">
-                <div class="form-group">
-                    <label for="namaProduk">Nama Produk</label>
-                    <input type="text" id="namaProduk" placeholder="Masukkan nama produk" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="kategoriProduk">Kategori</label>
-                    <select id="kategoriProduk" required>
-                        <option value="">Pilih kategori</option>
-                        <option>Komponen Elektronika</option>
-                        <option>Power Supply</option>
-                        <option>Saklar & Konektor</option>
-                        <option>Kabel & Aksesori</option>
-                        <option>PCB & Modul</option>
-                        <option>Peralatan Servis</option>
-                    </select>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="hargaProduk">Harga (Rp)</label>
-                        <input type="number" id="hargaProduk" min="0" placeholder="Contoh: 5000" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="stokProduk">Stok</label>
-                        <input type="number" id="stokProduk" min="0" placeholder="Jumlah stok" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="gambarProduk">Gambar Produk</label>
-                    <label class="upload-area" for="gambarProduk">
-                        <img id="previewGambar" src="" alt="Preview produk">
-                        <span id="teksUpload">＋ Pilih gambar produk</span>
-                        <small>Format JPG, JPEG, PNG, atau JFIF</small>
-                    </label>
-                    <input type="file" id="gambarProduk" accept="image/*" hidden>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn-batal" data-close="modalProduk">Batal</button>
-                    <button type="submit" class="btn-simpan">Simpan Produk</button>
-                </div>
-            </form>
         </div>
     </div>
 
-    <div class="overlay" id="modalHapus">
-        <div class="modal modal-kecil">
-            <div class="hapus-icon">!</div>
-            <h3>Hapus Produk?</h3>
-            <p>Apakah kamu yakin ingin menghapus produk ini? Tindakan ini tidak dapat dibatalkan.</p>
-
-            <div class="modal-footer">
-                <button class="btn-batal" data-close="modalHapus">Batal</button>
-                <button class="btn-hapus" id="konfirmasiHapus">Ya, Hapus</button>
+    <!-- MODAL HAPUS -->
+    <div class="modal fade" id="modalHapus" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3 text-center">
+                <h5>Hapus Produk?</h5>
+                <p>Produk yang dihapus tidak dapat dikembalikan.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button class="btn btn-danger" id="konfirmasiHapus">Ya, Hapus</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast"></div>
-
+    <div id="toast" class="position-fixed bottom-0 end-0 p-3"></div>
 </div>
 
-<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="admin.js"></script>
-
 </body>
 </html>

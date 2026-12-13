@@ -34,22 +34,55 @@ function getProdukById(PDO $pdo, int $id): ?array
     return $produk ?: null;
 }
 
-function createProduk(PDO $pdo, array $values): int
-{
-    $stmt = $pdo->prepare(
-        'INSERT INTO produk (id_kategori, nama_produk, deskripsi, harga_jual, stok, gambar)
-         VALUES (?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->execute([
-        (int) $values['id_kategori'],
-        $values['nama_produk'],
-        $values['deskripsi'] === '' ? null : $values['deskripsi'],
-        (int) $values['harga_jual'],
-        (int) $values['stok'],
-        $values['gambar'] ?? null,
-    ]);
 
-    return (int) $pdo->lastInsertId();
+function createProduk(PDO $pdo, array $values, array $spesifikasi = []): int
+{
+    $pdo->beginTransaction();
+
+    try {
+        $stmt = $pdo->prepare(
+            'INSERT INTO produk (id_kategori, nama_produk, deskripsi, harga_jual, stok, gambar)
+             VALUES (?, ?, ?, ?, ?, ?)'
+        );
+
+        $stmt->execute([
+            (int) $values['id_kategori'],
+            $values['nama_produk'],
+            $values['deskripsi'] === '' ? null : $values['deskripsi'],
+            (int) $values['harga_jual'],
+            (int) $values['stok'],
+            $values['gambar'] ?? null,
+        ]);
+
+        $idProduk = (int) $pdo->lastInsertId();
+
+        if (!empty($spesifikasi)) {
+            $stmtSpesifikasi = $pdo->prepare(
+                'INSERT INTO spesifikasi_produk
+                 (id_produk, nama_spesifikasi, nilai_spesifikasi)
+                 VALUES (?, ?, ?)'
+            );
+
+            foreach ($spesifikasi as $item) {
+                $stmtSpesifikasi->execute([
+                    $idProduk,
+                    $item['nama'],
+                    $item['nilai'],
+                ]);
+            }
+        }
+
+        $pdo->commit();
+
+        return $idProduk;
+
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        throw $exception;
+    }
 }
 
 function updateProduk(PDO $pdo, int $id, array $values, bool $ubahGambar = false, ?string $gambar = null): void

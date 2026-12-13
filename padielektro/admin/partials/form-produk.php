@@ -89,6 +89,101 @@
         <?php endif; ?>
     </div>
 
+
+<?php if ($formAction === 'produk-tambah.php'): ?>
+    <hr class="my-4">
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-1">Spesifikasi Produk</h6>
+        <p class="text-muted small">
+            Tambahkan informasi spesifik dari produk (opsional).
+        </p>
+
+        <div id="daftarSpesifikasi">
+            <div class="row g-2 mb-2 spesifikasi-row">
+                <div class="col-5">
+                    <input type="text"
+                           name="nama_spesifikasi[]"
+                           class="form-control"
+                           placeholder="Nama, contoh: Tegangan"
+                           maxlength="100">
+                </div>
+                <div class="col">
+                    <input type="text"
+                           name="nilai_spesifikasi[]"
+                           class="form-control"
+                           placeholder="Nilai, contoh: 220V"
+                           maxlength="255">
+                </div>
+                <div class="col-auto">
+                    <button type="button"
+                            class="btn btn-outline-danger hapus-spesifikasi">
+                        Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="tambahSpesifikasi"
+                class="btn btn-outline-primary btn-sm mt-2">
+            + Tambah Spesifikasi
+        </button>
+    </div>
+
+    <script>
+        const daftarSpesifikasi = document.getElementById('daftarSpesifikasi');
+        const tombolTambahSpesifikasi = document.getElementById('tambahSpesifikasi');
+
+        tombolTambahSpesifikasi.addEventListener('click', function () {
+            const row = document.createElement('div');
+            row.className = 'row g-2 mb-2 spesifikasi-row';
+
+            const kolomNama = document.createElement('div');
+            kolomNama.className = 'col-5';
+
+            const inputNama = document.createElement('input');
+            inputNama.type = 'text';
+            inputNama.name = 'nama_spesifikasi[]';
+            inputNama.className = 'form-control';
+            inputNama.placeholder = 'Nama spesifikasi';
+            inputNama.maxLength = 100;
+
+            kolomNama.appendChild(inputNama);
+
+            const kolomNilai = document.createElement('div');
+            kolomNilai.className = 'col';
+
+            const inputNilai = document.createElement('input');
+            inputNilai.type = 'text';
+            inputNilai.name = 'nilai_spesifikasi[]';
+            inputNilai.className = 'form-control';
+            inputNilai.placeholder = 'Nilai spesifikasi';
+            inputNilai.maxLength = 255;
+
+            kolomNilai.appendChild(inputNilai);
+
+            const kolomHapus = document.createElement('div');
+            kolomHapus.className = 'col-auto';
+
+            const tombolHapus = document.createElement('button');
+            tombolHapus.type = 'button';
+            tombolHapus.className = 'btn btn-outline-danger hapus-spesifikasi';
+            tombolHapus.textContent = 'Hapus';
+
+            kolomHapus.appendChild(tombolHapus);
+
+            row.append(kolomNama, kolomNilai, kolomHapus);
+            daftarSpesifikasi.appendChild(row);
+        });
+
+        daftarSpesifikasi.addEventListener('click', function (event) {
+            if (event.target.classList.contains('hapus-spesifikasi')) {
+                event.target.closest('.spesifikasi-row').remove();
+            }
+        });
+    </script>
+<?php endif; ?>
+
     <div class="d-flex gap-2">
         <button type="submit" class="btn btn-primary"><?= e($submitLabel) ?></button>
         <a href="index.php" class="btn btn-outline-secondary">Batal</a>
