@@ -1,174 +1,276 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
     background: #eef1f5;
-    color: #222;
+    font-size: 13px;
 }
 
-header {
+h1, h2, h3, h4, h5, h6, button {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.text-navy { color: #102d54; }
+.bg-navy { background-color: #102d54 !important; }
+
+.btn-navy {
     background: #102d54;
     color: white;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+.btn-navy:hover {
+    background: #193e70;
+    color: white;
 }
 
-.logo img {
-    width: 50px;
-    height: 50px;
+.logo-login {
+    max-width: 180px;
+    max-height: 70px;
     object-fit: contain;
 }
 
-header h2 {
-    font-size: 20px;
+.logo-admin {
+    max-width: 150px;
+    max-height: 40px;
+    object-fit: contain;
 }
 
-main {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 15px;
+.icon-admin {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
-.manajemen {
-    background: white;
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 3px 15px #0001;
-}
-
-.judul {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.judul h3 {
-    color: #222;
-}
-
-button {
-    border: none;
-    padding: 9px 13px;
-    cursor: pointer;
-    border-radius: 4px;
-}
-
-.judul button {
-    background: #12396c;
-    color: white;
-}
-
-.filter {
-    display: flex;
+.spec-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 35px;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
-.filter input {
-    flex: 1;
-}
-
-.filter input,
-.filter select {
-    padding: 9px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    background: white;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-}
-
-th, td {
-    padding: 12px 10px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-th {
-    background: #f7f8fa;
-}
-
-td img {
-    width: 65px;
-    height: 40px;
+.preview-gambar {
+    max-width: 130px;
+    max-height: 100px;
     object-fit: contain;
 }
 
-.edit {
-    background: #c8e2ff;
-    color: #174b87;
-    margin-right: 8px;
-}
 
-.hapus {
-    background: #ffd0d0;
-    color: #a52c2c;
-}
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 
-.bawah {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    font-size: 11px;
-}
+/* Tablet dan HP */
+@media (max-width: 576px) {
 
-.pagination {
-    display: flex;
-    gap: 5px;
-}
+    body {
+        font-size: 12px;
+    }
 
-.pagination button {
-    border: 1px solid #ddd;
-    background: white;
-    padding: 6px 10px;
-}
+    main.container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
 
-.pagination .aktif {
-    background: #102d54;
-    color: white;
-}
+    main .card {
+        padding: 14px !important;
+    }
 
-@media (max-width: 650px) {
     header {
-        padding: 15px;
+        padding: 12px !important;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    header h2 {
-        font-size: 14px;
+    .logo-admin {
+        max-width: 105px;
+        max-height: 35px;
     }
 
-    .filter {
-        flex-direction: column;
+    #tombolTambah {
+        font-size: 11px;
+        padding: 8px 10px;
     }
 
-    .manajemen {
+    /* Tabel */
+    .table-responsive {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
-    table {
+    .table {
         min-width: 650px;
     }
 
-    .bawah {
-        min-width: 650px;
+    /* Modal */
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-body {
+        padding: 14px;
+    }
+
+    .modal-title {
+        font-size: 17px;
+    }
+
+    /* Form spesifikasi */
+    .spec-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+        gap: 5px;
+    }
+
+    .spec-row input {
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .spec-row button {
+        padding: 5px;
+    }
+
+    /* Tombol modal */
+    .modal-footer {
+        gap: 6px;
+        padding: 12px;
+    }
+
+    .modal-footer .btn {
+        font-size: 12px;
+    }
+
+    /* Gambar preview */
+    .preview-gambar {
+        max-width: 100px;
+        max-height: 85px;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 380px) {
+
+    .logo-admin {
+        max-width: 85px;
+        max-height: 32px;
+    }
+
+    header .btn {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+
+    #tombolTambah {
+        font-size: 10px;
+        padding: 7px 8px;
+    }
+
+    main .card {
+        padding: 11px !important;
+    }
+
+    .modal-title {
+        font-size: 16px;
+    }
+
+    .modal-footer {
+        padding: 10px;
+    }
+
+    .modal-footer .btn {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .spec-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+        gap: 4px;
+    }
+
+    .spec-row input {
+        font-size: 10px;
+        padding: 7px 4px;
+    }
+}
+
+/* HP sangat kecil: 360px */
+@media (max-width: 360px) {
+
+    body {
+        font-size: 11px;
+    }
+
+    main.container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    header {
+        padding: 9px !important;
+        gap: 7px;
+    }
+
+    .logo-admin {
+        max-width: 75px;
+        max-height: 30px;
+    }
+
+    header .btn {
+        font-size: 9px;
+        padding: 6px;
+    }
+
+    #tombolTambah {
+        font-size: 9px;
+        padding: 7px 6px;
+    }
+
+    main .card {
+        padding: 10px !important;
+    }
+
+    .table {
+        min-width: 600px;
+        font-size: 11px;
+    }
+
+    .modal-dialog {
+        margin: 8px;
+    }
+
+    .modal-body {
+        padding: 11px;
+    }
+
+    .modal-title {
+        font-size: 15px;
+    }
+
+    .spec-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 26px;
+        gap: 3px;
+    }
+
+    .spec-row input {
+        font-size: 10px;
+        padding: 6px 3px;
+    }
+
+    .spec-row button {
+        font-size: 10px;
+        padding: 4px;
+    }
+
+    .modal-footer {
+        gap: 5px;
+        padding: 9px;
+    }
+
+    .modal-footer .btn {
+        font-size: 10px;
+        padding: 7px 8px;
+    }
+
+    .preview-gambar {
+        max-width: 80px;
+        max-height: 70px;
     }
 }

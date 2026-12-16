@@ -52,8 +52,14 @@ h1, h2, h3, h4, h5, h6, button {
     object-fit: contain;
 }
 
-/* RESPONSIVE */
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* Tablet dan HP */
 @media (max-width: 576px) {
+
     body {
         font-size: 12px;
     }
@@ -69,6 +75,8 @@ h1, h2, h3, h4, h5, h6, button {
 
     header {
         padding: 12px !important;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     .logo-admin {
@@ -81,10 +89,17 @@ h1, h2, h3, h4, h5, h6, button {
         padding: 8px 10px;
     }
 
+    /* Tabel */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .table {
         min-width: 650px;
     }
 
+    /* Modal */
     .modal-dialog {
         margin: 10px;
     }
@@ -93,6 +108,11 @@ h1, h2, h3, h4, h5, h6, button {
         padding: 14px;
     }
 
+    .modal-title {
+        font-size: 17px;
+    }
+
+    /* Form spesifikasi */
     .spec-row {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
         gap: 5px;
@@ -107,11 +127,30 @@ h1, h2, h3, h4, h5, h6, button {
     .spec-row button {
         padding: 5px;
     }
+
+    /* Tombol modal */
+    .modal-footer {
+        gap: 6px;
+        padding: 12px;
+    }
+
+    .modal-footer .btn {
+        font-size: 12px;
+    }
+
+    /* Gambar preview */
+    .preview-gambar {
+        max-width: 100px;
+        max-height: 85px;
+    }
 }
 
+/* HP kecil */
 @media (max-width: 380px) {
+
     .logo-admin {
         max-width: 85px;
+        max-height: 32px;
     }
 
     header .btn {
@@ -121,6 +160,11 @@ h1, h2, h3, h4, h5, h6, button {
 
     #tombolTambah {
         font-size: 10px;
+        padding: 7px 8px;
+    }
+
+    main .card {
+        padding: 11px !important;
     }
 
     .modal-title {
@@ -134,5 +178,99 @@ h1, h2, h3, h4, h5, h6, button {
     .modal-footer .btn {
         font-size: 11px;
         padding: 7px 10px;
+    }
+
+    .spec-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+        gap: 4px;
+    }
+
+    .spec-row input {
+        font-size: 10px;
+        padding: 7px 4px;
+    }
+}
+
+/* HP sangat kecil: 360px */
+@media (max-width: 360px) {
+
+    body {
+        font-size: 11px;
+    }
+
+    main.container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    header {
+        padding: 9px !important;
+        gap: 7px;
+    }
+
+    .logo-admin {
+        max-width: 75px;
+        max-height: 30px;
+    }
+
+    header .btn {
+        font-size: 9px;
+        padding: 6px;
+    }
+
+    #tombolTambah {
+        font-size: 9px;
+        padding: 7px 6px;
+    }
+
+    main .card {
+        padding: 10px !important;
+    }
+
+    .table {
+        min-width: 600px;
+        font-size: 11px;
+    }
+
+    .modal-dialog {
+        margin: 8px;
+    }
+
+    .modal-body {
+        padding: 11px;
+    }
+
+    .modal-title {
+        font-size: 15px;
+    }
+
+    .spec-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 26px;
+        gap: 3px;
+    }
+
+    .spec-row input {
+        font-size: 10px;
+        padding: 6px 3px;
+    }
+
+    .spec-row button {
+        font-size: 10px;
+        padding: 4px;
+    }
+
+    .modal-footer {
+        gap: 5px;
+        padding: 9px;
+    }
+
+    .modal-footer .btn {
+        font-size: 10px;
+        padding: 7px 8px;
+    }
+
+    .preview-gambar {
+        max-width: 80px;
+        max-height: 70px;
     }
 }
