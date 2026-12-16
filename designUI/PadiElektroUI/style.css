@@ -1003,6 +1003,7 @@ footer .contact-icon {
 
 
 
+
 /* RESPONSIVE DESIGN */
 
 /* Laptop kecil dan tablet landscape */
@@ -1029,33 +1030,51 @@ footer .contact-icon {
     header {
         height: auto;
         min-height: 65px;
-        flex-wrap: wrap;
-        padding: 10px 5%;
+        flex-wrap: nowrap;
+        padding: 10px 3%;
         gap: 10px;
     }
 
+    .logo {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
     .logo img {
-        width: 45px;
-        height: 45px;
+        width: 40px;
+        height: 40px;
     }
 
     .logo::after {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     nav {
-        width: 100%;
-        justify-content: center;
-        gap: clamp(14px, 5vw, 30px);
-        margin: 0;
+        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(10px, 2.5vw, 20px);
+        margin-left: auto;
+        flex-shrink: 0;
     }
 
     nav a {
-        font-size: 13px;
+        font-size: 12px;
+        white-space: nowrap;
     }
 
     .pencarian {
-        margin-left: auto;
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+
+    .pencarian button {
+        padding: 4px;
+    }
+
+    .pencarian img {
+        width: 18px;
     }
 
     /* HERO */
@@ -1207,25 +1226,33 @@ footer .contact-icon {
 
     /* HEADER */
     header {
-        padding: 10px 4%;
+        padding: 8px 3%;
+        gap: 6px;
+    }
+
+    .logo {
+        gap: 4px;
     }
 
     .logo img {
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
     }
 
     .logo::after {
-        font-size: 16px;
+        font-size: 13px;
     }
 
     nav {
-        justify-content: space-between;
-        gap: 8px;
+        gap: 7px;
     }
 
     nav a {
-        font-size: 12px;
+        font-size: 10px;
+    }
+
+    .pencarian img {
+        width: 17px;
     }
 
     /* HERO */
@@ -1411,31 +1438,38 @@ footer .contact-icon {
     }
 }
 
-
 /* HP kecil: maksimal 360px */
 @media (max-width: 360px) {
 
     /* HEADER */
     header {
-        padding: 8px 4%;
-        gap: 8px;
+        padding: 8px 2%;
+        gap: 4px;
+    }
+
+    .logo {
+        gap: 3px;
     }
 
     .logo img {
-        width: 35px;
-        height: 35px;
+        width: 27px;
+        height: 27px;
     }
 
     .logo::after {
-        font-size: 15px;
+        font-size: 11px;
     }
 
     nav {
-        gap: 6px;
+        gap: 5px;
     }
 
     nav a {
-        font-size: 11px;
+        font-size: 9px;
+    }
+
+    .pencarian img {
+        width: 15px;
     }
 
     /* HERO */
